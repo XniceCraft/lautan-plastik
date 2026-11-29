@@ -2,15 +2,20 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
-  home: typeof routes['home']
-  newAccount: {
-    create: typeof routes['new_account.create']
-    store: typeof routes['new_account.store']
+  auth: {
+    login: typeof routes['auth.login'] & {
+      store: typeof routes['auth.login.store']
+    }
+  }
+  admin: {
+    dashboard: typeof routes['admin.dashboard']
+    purchases: {
+      index: typeof routes['admin.purchases.index']
+      create: typeof routes['admin.purchases.create']
+      store: typeof routes['admin.purchases.store']
+    }
   }
   session: {
-    create: typeof routes['session.create']
-    store: typeof routes['session.store']
     destroy: typeof routes['session.destroy']
   }
-  dashboard: typeof routes['dashboard']
 }

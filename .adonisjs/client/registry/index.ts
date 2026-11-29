@@ -3,49 +3,51 @@ import type { AdonisEndpoint } from '@tuyau/core/types'
 import type { Registry } from './schema.d.ts'
 import type { ApiDefinition } from './tree.d.ts'
 
+export type { Route, Path } from './schema.d.ts'
+
 const placeholder: any = {}
 
 const routes = {
-  'home': {
+  'auth.login': {
+    methods: ["GET","HEAD"],
+    pattern: '/login',
+    tokens: [[0,"login"]],
+    types: placeholder as Registry['auth.login']['types'],
+  },
+  'auth.login.store': {
+    methods: ["POST"],
+    pattern: '/login',
+    tokens: [[0,"login"]],
+    types: placeholder as Registry['auth.login.store']['types'],
+  },
+  'admin.dashboard': {
     methods: ["GET","HEAD"],
     pattern: '/',
-    tokens: [{"old":"/","type":0,"val":"/","end":""}],
-    types: placeholder as Registry['home']['types'],
+    tokens: [[0,"/"]],
+    types: placeholder as Registry['admin.dashboard']['types'],
   },
-  'new_account.create': {
+  'admin.purchases.index': {
     methods: ["GET","HEAD"],
-    pattern: '/signup',
-    tokens: [{"old":"/signup","type":0,"val":"signup","end":""}],
-    types: placeholder as Registry['new_account.create']['types'],
+    pattern: '/purchases',
+    tokens: [[0,"purchases"]],
+    types: placeholder as Registry['admin.purchases.index']['types'],
   },
-  'new_account.store': {
+  'admin.purchases.create': {
+    methods: ["GET","HEAD"],
+    pattern: '/purchases/create',
+    tokens: [[0,"purchases"],[0,"create"]],
+    types: placeholder as Registry['admin.purchases.create']['types'],
+  },
+  'admin.purchases.store': {
     methods: ["POST"],
-    pattern: '/signup',
-    tokens: [{"old":"/signup","type":0,"val":"signup","end":""}],
-    types: placeholder as Registry['new_account.store']['types'],
-  },
-  'session.create': {
-    methods: ["GET","HEAD"],
-    pattern: '/login',
-    tokens: [{"old":"/login","type":0,"val":"login","end":""}],
-    types: placeholder as Registry['session.create']['types'],
-  },
-  'session.store': {
-    methods: ["POST"],
-    pattern: '/login',
-    tokens: [{"old":"/login","type":0,"val":"login","end":""}],
-    types: placeholder as Registry['session.store']['types'],
-  },
-  'dashboard': {
-    methods: ["GET","HEAD"],
-    pattern: '/dashboard',
-    tokens: [{"old":"/dashboard","type":0,"val":"dashboard","end":""}],
-    types: placeholder as Registry['dashboard']['types'],
+    pattern: '/purchases/create',
+    tokens: [[0,"purchases"],[0,"create"]],
+    types: placeholder as Registry['admin.purchases.store']['types'],
   },
   'session.destroy': {
     methods: ["POST"],
     pattern: '/logout',
-    tokens: [{"old":"/logout","type":0,"val":"logout","end":""}],
+    tokens: [[0,"logout"]],
     types: placeholder as Registry['session.destroy']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>

@@ -1,7 +1,8 @@
 import './css/app.css'
-import { createRoot } from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 
 import { client } from './client'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react'
@@ -18,10 +19,13 @@ createInertiaApp({
     return page.default
   },
   setup({ el, App, props }) {
-    createRoot(el).render(
-      <TuyauProvider client={client}>
-        <App {...props} />
-      </TuyauProvider>
+    hydrateRoot(
+      el,
+      <TooltipProvider>
+        <TuyauProvider client={client}>
+          <App {...props} />
+        </TuyauProvider>
+      </TooltipProvider>
     )
   },
   progress: {

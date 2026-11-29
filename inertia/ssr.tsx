@@ -1,5 +1,6 @@
 import ReactDOMServer from 'react-dom/server'
 
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react'
@@ -19,9 +20,11 @@ export default function render(page: any) {
     },
     setup: ({ App, props }) => {
       return (
-        <TuyauProvider client={client}>
-          <App {...props} />
-        </TuyauProvider>
+        <TooltipProvider>
+          <TuyauProvider client={client}>
+            <App {...props} />
+          </TuyauProvider>
+        </TooltipProvider>
       )
     },
   })
