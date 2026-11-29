@@ -1,4 +1,3 @@
 import { PurchaseNoteItemSchema } from '#database/schema'
 
-export default class PurchaseNoteItem extends PurchaseNoteItemSchema {
-}
+export default class PurchaseNoteItem extends PurchaseNoteItemSchema {}

@@ -8,7 +8,16 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class PurchaseNoteItemSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'plasticType', 'pricePerKg', 'purchaseNoteId', 'subtotal', 'updatedAt', 'weightKgs'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'plasticType',
+    'pricePerKg',
+    'purchaseNoteId',
+    'subtotal',
+    'updatedAt',
+    'weightKgs',
+  ] as const
   $columns = PurchaseNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -29,7 +38,14 @@ export class PurchaseNoteItemSchema extends BaseModel {
 }
 
 export class PurchaseNoteSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'noteNumber', 'sellerName', 'transactionDate', 'updatedAt'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'noteNumber',
+    'sellerName',
+    'transactionDate',
+    'updatedAt',
+  ] as const
   $columns = PurchaseNoteSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null

@@ -11,7 +11,15 @@ export default function ServerError() {
         </g>
         <rect x="100" y="212" width="160" height="64" rx="12" className="fill-slate-800" />
         <rect x="100" y="142" width="160" height="64" rx="12" className="fill-slate-700" />
-        <rect x="104" y="72" width="160" height="64" rx="12" transform="rotate(-8 184 104)" className="fill-violet-600" />
+        <rect
+          x="104"
+          y="72"
+          width="160"
+          height="64"
+          rx="12"
+          transform="rotate(-8 184 104)"
+          className="fill-violet-600"
+        />
         <g className="fill-emerald-400">
           <circle cx="126" cy="174" r="8" />
           <circle cx="126" cy="244" r="8" />
@@ -36,10 +44,17 @@ export default function ServerError() {
           The server couldn't complete your request. Try again in a few moments.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-semibold md:justify-start">
-          <button type="button" onClick={() => window.location.reload()} className="text-sm rounded-lg border-2 border-slate-900 bg-slate-900 px-5 py-2 text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="rounded-lg border-2 border-slate-900 bg-slate-900 px-5 py-2 text-sm text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
             Try again
           </button>
-          <a href="/" className="text-sm rounded-lg border-2 border-slate-900 px-5 py-2 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+          <a
+            href="/"
+            className="rounded-lg border-2 border-slate-900 px-5 py-2 text-sm transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
             Back to home
           </a>
         </div>

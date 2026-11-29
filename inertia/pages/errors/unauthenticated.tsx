@@ -4,12 +4,26 @@ export default function Unauthenticated() {
       <svg viewBox="0 0 400 320" className="w-full md:order-last" aria-hidden="true">
         <circle cx="200" cy="160" r="140" className="fill-amber-200" />
         <rect x="40" y="276" width="320" height="8" rx="4" className="fill-slate-900" />
-        <path d="M110 150v-45a60 60 0 0 1 120 0v45" fill="none" strokeWidth="24" className="stroke-slate-700" />
+        <path
+          d="M110 150v-45a60 60 0 0 1 120 0v45"
+          fill="none"
+          strokeWidth="24"
+          className="stroke-slate-700"
+        />
         <rect x="80" y="136" width="180" height="140" rx="20" className="fill-amber-500" />
-        <path d="M170 136h70a20 20 0 0 1 20 20v100a20 20 0 0 1-20 20h-70z" className="fill-amber-600" />
-        <path d="M170 176a22 22 0 0 1 11 41l7 31h-36l7-31a22 22 0 0 1 11-41z" className="fill-slate-900" />
+        <path
+          d="M170 136h70a20 20 0 0 1 20 20v100a20 20 0 0 1-20 20h-70z"
+          className="fill-amber-600"
+        />
+        <path
+          d="M170 176a22 22 0 0 1 11 41l7 31h-36l7-31a22 22 0 0 1 11-41z"
+          className="fill-slate-900"
+        />
         <g transform="translate(-4 -12) rotate(-35 307 195)">
-          <path d="M298 200h18v76l-9 10-9-10v-12h-14v-14h14v-10h-10v-14h10z" className="fill-slate-900" />
+          <path
+            d="M298 200h18v76l-9 10-9-10v-12h-14v-14h14v-10h-10v-14h10z"
+            className="fill-slate-900"
+          />
           <circle cx="307" cy="178" r="30" className="fill-slate-900" />
           <circle cx="307" cy="170" r="10" className="fill-amber-200" />
         </g>
@@ -28,10 +42,16 @@ export default function Unauthenticated() {
           This page is only available to signed-in users. Sign in, then open it again.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-semibold md:justify-start">
-          <a href="/login" className="text-sm rounded-lg border-2 border-slate-900 bg-slate-900 px-5 py-2 text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+          <a
+            href="/login"
+            className="rounded-lg border-2 border-slate-900 bg-slate-900 px-5 py-2 text-sm text-white transition-colors hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
             Sign in
           </a>
-          <a href="/" className="text-sm rounded-lg border-2 border-slate-900 px-5 py-2 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+          <a
+            href="/"
+            className="rounded-lg border-2 border-slate-900 px-5 py-2 text-sm transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
             Back to home
           </a>
         </div>
