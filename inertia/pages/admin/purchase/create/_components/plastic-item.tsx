@@ -1,10 +1,11 @@
 import { useCallback } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import {
   InputGroup,
   InputGroupAddon,
+  InputGroupButton,
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group'
@@ -81,45 +82,45 @@ export function PlasticItem({
   })
 
   return (
-    <FieldGroup>
+    <section className="space-y-3">
       <NewItemField onSubmit={({ value }) => append({ value })} />
-      {fields.map((field, weightIndex) => (
-        <Controller
-          key={field.id}
-          name={`items.${index}.weightKgs.${weightIndex}.value`}
-          control={control}
-          render={({ field: controllerField, fieldState }) => (
-            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border">
-                {weightIndex + 1}
-              </div>
-              <InputGroup>
-                <InputGroupInput
-                  {...controllerField}
-                  id={`items.${index}.weightKgs.${weightIndex}`}
-                  type="number"
-                  min={0}
-                  placeholder="0.00"
-                  required
-                  aria-invalid={fieldState.invalid}
-                />
-                <InputGroupAddon align="inline-end">
-                  <InputGroupText>Kg.</InputGroupText>
-                </InputGroupAddon>
-              </InputGroup>
-              <Button
-                type="button"
-                variant="destructive"
-                size="icon"
-                onClick={() => remove(weightIndex)}
-              >
-                <TrashIcon />
-              </Button>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-      ))}
-    </FieldGroup>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {fields.map((field, weightIndex) => (
+          <Controller
+            key={field.id}
+            name={`items.${index}.weightKgs.${weightIndex}.value`}
+            control={control}
+            render={({ field: controllerField, fieldState }) => (
+              <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                <InputGroup>
+                  <InputGroupInput
+                    {...controllerField}
+                    id={`items.${index}.weightKgs.${weightIndex}`}
+                    type="number"
+                    min={0}
+                    placeholder="0.00"
+                    required
+                    aria-invalid={fieldState.invalid}
+                  />
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupText>Kg.</InputGroupText>
+                    <InputGroupButton
+                      type="button"
+                      variant="destructive"
+                      size="icon-sm"
+                      onClick={() => remove(weightIndex)}
+                    >
+                      <TrashIcon />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                </InputGroup>
+
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+        ))}
+      </div>
+    </section>
   )
 }

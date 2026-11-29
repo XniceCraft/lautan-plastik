@@ -21,7 +21,6 @@ declare module '@adonisjs/inertia/types' {
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
-    'admin/purchase/create/_components/plastic-counter': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-counter.tsx'))['default']>
     'admin/purchase/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/index/index.tsx'))['default']>
   }
 }

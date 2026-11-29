@@ -3,6 +3,7 @@ import { useCallback } from 'react'
 import { PlasticItem } from './_components/plastic-item'
 import { PageHeader } from '@/components/header/page-header'
 import { AdminLayout } from '@/components/layout/admin-layout'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -22,7 +23,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Head } from '@inertiajs/react'
 import { BooksIcon, FloppyDiskIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react/ssr'
 import { format } from 'date-fns'
-import { Controller, useFieldArray, useForm } from 'react-hook-form'
+import { Controller, useFieldArray, useForm, Watch } from 'react-hook-form'
 
 import { createPurchaseSchema, type CreatePurchaseSchema } from '@/lib/schema/purchase'
 
@@ -92,7 +93,7 @@ export default function PurchaseCreate() {
         <FieldSet className="gap-3">
           <h2 className="text-lg font-semibold">Data Transaksi</h2>
           <Card>
-            <CardContent className="grid grid-cols-2 gap-3">
+            <CardContent className="grid grid-cols-1 gap-3 md:grid-cols-2">
               <Controller
                 name="sellerName"
                 control={control}
@@ -163,8 +164,20 @@ export default function PurchaseCreate() {
           {fields.map((field, index) => (
             <Card key={field.id}>
               <CardHeader>
-                <CardTitle>
-                  <h3>Plastik {index + 1}</h3>
+                <CardTitle className="space-x-5">
+                  <h3 className="inline-block">Plastik {index + 1}</h3>
+                  <Watch
+                    control={control}
+                    name={[`items.${index}.weightKgs`]}
+                    render={([weightKgs]) => (
+                      <div className="inline-block space-x-1">
+                        <Badge variant="outline">{weightKgs.length} plastik</Badge>
+                        <Badge variant="outline">
+                          {weightKgs.reduce((acc, val) => acc + val.value, 0)} kg
+                        </Badge>
+                      </div>
+                    )}
+                  />
                 </CardTitle>
                 <CardAction>
                   <Button
@@ -179,7 +192,7 @@ export default function PurchaseCreate() {
               </CardHeader>
 
               <CardContent>
-                <div className="flex gap-3">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <Controller
                     name={`items.${index}.plasticType`}
                     control={control}
