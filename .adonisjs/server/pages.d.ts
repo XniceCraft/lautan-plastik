@@ -23,5 +23,6 @@ declare module '@adonisjs/inertia/types' {
     'errors/unauthenticated': ExtractProps<(typeof import('../../inertia/pages/errors/unauthenticated.tsx'))['default']>
     'errors/unauthorized': ExtractProps<(typeof import('../../inertia/pages/errors/unauthorized.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
+    'admin/dashboard/_components/latest-transaction-table': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/latest-transaction-table.tsx'))['default']>
   }
 }

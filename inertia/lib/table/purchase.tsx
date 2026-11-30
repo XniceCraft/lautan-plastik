@@ -2,6 +2,8 @@ import { Data } from '@generated/data'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format, parseISO } from 'date-fns'
 
+import { formatCurrency } from '@/lib/utils/currency'
+
 import type { DataTableFeatures } from './data-table'
 
 const columnHelper = createColumnHelper<
@@ -24,12 +26,12 @@ export const purchaseColumns = columnHelper.columns([
     header: 'Total Transaksi',
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue('total'))
-      const formatted = new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-      }).format(amount)
 
-      return <div className="text-right font-medium">{formatted}</div>
+      return (
+        <div className="text-right font-medium">
+          {formatCurrency(amount, { currency: 'IDR', locale: 'id-ID' })}
+        </div>
+      )
     },
   }),
 ])

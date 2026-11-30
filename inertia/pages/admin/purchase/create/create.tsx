@@ -151,7 +151,7 @@ export default function PurchaseCreate() {
         <FieldSet className="gap-3">
           <h2 className="text-lg font-semibold">Data Plastik</h2>
           {fields.length === 0 && (
-            <Empty className="border border-dashed">
+            <Empty className="border border-dashed bg-white">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <BooksIcon />
