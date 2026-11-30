@@ -6,6 +6,16 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
+      table
+        .integer('sell_note_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('sell_notes')
+        .onDelete('CASCADE')
+
+      table.float('weight_kg').notNullable()
+      table.decimal('subtotal', 15, 2).notNullable()
 
       table.timestamp('created_at')
       table.timestamp('updated_at')

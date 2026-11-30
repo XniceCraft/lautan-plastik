@@ -1,3 +1,4 @@
+import { RangeFilter } from './_components/range-filter'
 import { PageHeader } from '@/components/header/page-header'
 import { AdminLayout } from '@/components/layout/admin-layout'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -10,12 +11,19 @@ import type { InertiaProps } from '@/types'
 export default function Dashboard({
   outcome,
   outcomeKg,
-}: InertiaProps<{ outcome: number; outcomeKg: number }>) {
+  filters: { range },
+}: InertiaProps<{
+  outcome: number
+  outcomeKg: number
+  filters: { range: 'today' | 'week' | 'month' }
+}>) {
   return (
     <AdminLayout breadcrumbs={[{ label: 'Dashboard', href: '/' }]}>
       <Head title="Dashboard" />
 
-      <PageHeader title="Dashboard" description="Lautan Plastik" />
+      <PageHeader title="Dashboard" description="Lautan Plastik">
+        <RangeFilter range={range} />
+      </PageHeader>
 
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
         <Card className="bg-red-50">
@@ -63,6 +71,19 @@ export default function Dashboard({
           </CardContent>
         </Card>
       </section>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <h2>Transaksi Terbaru</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-2xl font-semibold">
+            {formatCurrency(outcome, { currency: 'IDR', locale: 'id-ID' })}
+          </p>
+        </CardContent>
+      </Card>
     </AdminLayout>
   )
 }

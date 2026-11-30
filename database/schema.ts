@@ -62,6 +62,42 @@ export class RememberMeTokenSchema extends BaseModel {
   declare updatedAt: DateTime
 }
 
+export class SellNoteItemSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'sellNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
+  $columns = SellNoteItemSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare sellNoteId: number
+  @column()
+  declare subtotal: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare weightKg: number
+}
+
+export class SellNoteSchema extends BaseModel {
+  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'pricePerKg', 'transactionDate', 'updatedAt'] as const
+  $columns = SellNoteSchema.$columns
+  @column()
+  declare buyerName: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare noteNumber: string
+  @column()
+  declare pricePerKg: string
+  @column.date()
+  declare transactionDate: DateTime
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class UserSchema extends BaseModel {
   static $columns = ['createdAt', 'email', 'id', 'name', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns

@@ -11,12 +11,12 @@ function getBetween(
   switch (range) {
     case 'today':
       return [DateTime.now().startOf('day').toISODate(), DateTime.now().endOf('day').toISODate()]
-    case '7days':
+    case 'week':
       return [
-        DateTime.now().minus({ days: 7 }).startOf('day').toISODate(),
+        DateTime.now().minus({ weeks: 1 }).startOf('day').toISODate(),
         DateTime.now().endOf('day').toISODate(),
       ]
-    case '1month':
+    case 'month':
       return [
         DateTime.now().minus({ months: 1 }).startOf('day').toISODate(),
         DateTime.now().endOf('day').toISODate(),
@@ -46,9 +46,10 @@ export default class DashboardController {
       .sum('jt.weight_kg as total_weight_kg')
       .first()
 
-    return inertia.render('admin/dashboard', {
+    return inertia.render('admin/dashboard/dashboard', {
       outcome: Number(outcomeResult?.$extras.total ?? 0),
       outcomeKg: Number(outcomeTotalWeightResult?.$extras.total_weight_kg ?? 0),
+      filters: { range: paramsQuery?.range ?? 'today' },
     })
   }
 }

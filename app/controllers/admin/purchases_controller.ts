@@ -43,7 +43,7 @@ export default class PurchasesController {
 
     const purchaseResult = await purchaseQuery.paginate(
       paramsQuery?.page ?? 1,
-      paramsQuery?.pageSize ?? 25
+      paramsQuery?.pageSize ?? 2
     )
 
     return inertia.render('admin/purchase/index/index', {

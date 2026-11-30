@@ -12,7 +12,8 @@ type ExtractProps<T> =
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
-    'admin/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard.tsx'))['default']>
+    'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
+    'admin/dashboard/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/dashboard.tsx'))['default']>
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
     'admin/purchase/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/index/index.tsx'))['default']>

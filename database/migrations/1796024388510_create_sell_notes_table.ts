@@ -6,7 +6,11 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
+      table.string('note_number', 40).notNullable().unique()
+      table.string('buyer_name', 255).notNullable()
+      table.decimal('price_per_kg', 15, 2).notNullable()
 
+      table.date('transaction_date').notNullable()
       table.timestamp('created_at')
       table.timestamp('updated_at')
     })

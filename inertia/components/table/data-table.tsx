@@ -49,7 +49,7 @@ export function DataTable<TData extends RowData>({
           page: next.pageIndex + 1,
           pageSize: pagination.perPage,
         },
-        preserveUrl: true,
+        replace: true,
       })
     },
     [pagination]
