@@ -1,5 +1,5 @@
 export class NoteService {
-  static generateNote(): string {
+  static generateNote({ type }: { type: 'income' | 'outcome' }): string {
     const now = new Date()
 
     const year = now.getFullYear().toString().slice(-2)
@@ -14,6 +14,8 @@ export class NoteService {
       .toString()
       .padStart(3, '0')
 
-    return `LP-${year}${month}${day}${hours}${minutes}${seconds}${random}`
+    const prefix = type === 'income' ? 'INC' : 'OUT'
+
+    return `LP-${prefix}-${year}${month}${day}${hours}${minutes}${seconds}${random}`
   }
 }

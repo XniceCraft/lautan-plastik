@@ -14,6 +14,11 @@ export interface ApiDefinition {
       create: typeof routes['admin.purchases.create']
       store: typeof routes['admin.purchases.store']
     }
+    sells: {
+      index: typeof routes['admin.sells.index']
+      create: typeof routes['admin.sells.create']
+      store: typeof routes['admin.sells.store']
+    }
   }
   session: {
     destroy: typeof routes['session.destroy']

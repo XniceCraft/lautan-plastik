@@ -9,6 +9,8 @@ import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
 import type LatestTransactionTransformer from '#transformers/latest_transaction_transformer'
 import type PurchaseNoteItemTransformer from '#transformers/purchase_note_item_transformer'
 import type PurchaseNoteTransformer from '#transformers/purchase_note_transformer'
+import type SellNoteItemTransformer from '#transformers/sell_note_item_transformer'
+import type SellNoteTransformer from '#transformers/sell_note_transformer'
 import type UserTransformer from '#transformers/user_transformer'
 import type InertiaMiddleware from '#middleware/inertia_middleware'
 
@@ -24,6 +26,14 @@ export namespace Data {
   export type PurchaseNote = InferData<PurchaseNoteTransformer>
   export namespace PurchaseNote {
     export type Variants = InferVariants<PurchaseNoteTransformer>
+  }
+  export type SellNoteItem = InferData<SellNoteItemTransformer>
+  export namespace SellNoteItem {
+    export type Variants = InferVariants<SellNoteItemTransformer>
+  }
+  export type SellNote = InferData<SellNoteTransformer>
+  export namespace SellNote {
+    export type Variants = InferVariants<SellNoteTransformer>
   }
   export type User = InferData<UserTransformer>
   export namespace User {

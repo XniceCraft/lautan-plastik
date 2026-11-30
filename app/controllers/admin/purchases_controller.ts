@@ -63,7 +63,7 @@ export default class PurchasesController {
       await request.validateUsing(createPurchaseValidator)
 
     const purchaseNote = await PurchaseNote.create({
-      noteNumber: NoteService.generateNote(),
+      noteNumber: NoteService.generateNote({ type: 'outcome' }),
       sellerName,
       transactionDate,
     })
