@@ -12,7 +12,9 @@ type ExtractProps<T> =
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
+    'admin/dashboard/_components/latest-transaction-table': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/latest-transaction-table.tsx'))['default']>
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
+    'admin/dashboard/_components/transaction-chart': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/transaction-chart.tsx'))['default']>
     'admin/dashboard/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/dashboard.tsx'))['default']>
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
@@ -23,6 +25,5 @@ declare module '@adonisjs/inertia/types' {
     'errors/unauthenticated': ExtractProps<(typeof import('../../inertia/pages/errors/unauthenticated.tsx'))['default']>
     'errors/unauthorized': ExtractProps<(typeof import('../../inertia/pages/errors/unauthorized.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
-    'admin/dashboard/_components/latest-transaction-table': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/latest-transaction-table.tsx'))['default']>
   }
 }

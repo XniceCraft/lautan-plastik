@@ -9,6 +9,7 @@ import type { LatestTransaction } from '#types/latest_transaction'
 import type { HttpContext } from '@adonisjs/core/http'
 import type { Infer } from '@vinejs/vine/types'
 
+type ChartResult = Record<string, number>
 type DBRawQueryType<T> = [T, string]
 
 function getBetween(
@@ -52,6 +53,18 @@ export default class DashboardController {
       .sum('jt.weight_kg as total_weight_kg')
       .first()
 
+    const incomeResult = await SellNote.query()
+      .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
+      .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
+      .sum('sell_note_items.subtotal as total')
+      .first()
+
+    const incomeTotalWeightResult = await SellNote.query()
+      .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
+      .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
+      .sum('sell_note_items.weight_kg as total_weight_kg')
+      .first()
+
     const incomeQuery = SellNote.query()
       .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
       .select(
@@ -87,10 +100,50 @@ export default class DashboardController {
       [...incomeQuery.bindings, ...outcomeQuery.bindings]
     )
 
+    const [incomeChart] = await db.rawQuery<DBRawQueryType<{ date: string; total: string }[]>>(
+      `
+      SELECT
+        DATE_FORMAT(sell_notes.transaction_date, '%Y-%m-%d') AS date,
+        CAST(SUM(sell_note_items.subtotal) AS DECIMAL(15,2)) AS total
+      FROM sell_notes
+      JOIN sell_note_items ON sell_note_items.sell_note_id = sell_notes.id
+      WHERE sell_notes.transaction_date BETWEEN ? AND ?
+      GROUP BY DATE_FORMAT(sell_notes.transaction_date, '%Y-%m-%d')
+      ORDER BY date ASC
+    `,
+      getBetween(paramsQuery?.range ?? 'today')
+    )
+
+    const [outcomeChart] = await db.rawQuery<DBRawQueryType<{ date: string; total: string }[]>>(
+      `
+      SELECT
+        DATE_FORMAT(purchase_notes.transaction_date, '%Y-%m-%d') AS date,
+        CAST(SUM(purchase_note_items.subtotal) AS DECIMAL(15,2)) AS total
+      FROM purchase_notes
+      JOIN purchase_note_items ON purchase_note_items.purchase_note_id = purchase_notes.id
+      WHERE purchase_notes.transaction_date BETWEEN ? AND ?
+      GROUP BY DATE_FORMAT(purchase_notes.transaction_date, '%Y-%m-%d')
+      ORDER BY date ASC
+    `,
+      getBetween(paramsQuery?.range ?? 'today')
+    )
+
+    const incomeChartResult: ChartResult = Object.fromEntries(
+      incomeChart.map((row) => [row.date, Number(row.total)])
+    )
+
+    const outcomeChartResult: ChartResult = Object.fromEntries(
+      outcomeChart.map((row) => [row.date, Number(row.total)])
+    )
+
     return inertia.render('admin/dashboard/dashboard', {
       outcome: Number(outcomeResult?.$extras.total ?? 0),
       outcomeKg: Number(outcomeTotalWeightResult?.$extras.total_weight_kg ?? 0),
+      income: Number(incomeResult?.$extras.total ?? 0),
+      incomeKg: Number(incomeTotalWeightResult?.$extras.total_weight_kg ?? 0),
       latestTransaction: LatestTransactionTransformer.transform(latestTransaction),
+      incomeChart: incomeChartResult,
+      outcomeChart: outcomeChartResult,
       filters: { range: paramsQuery?.range ?? 'today' },
     })
   }
