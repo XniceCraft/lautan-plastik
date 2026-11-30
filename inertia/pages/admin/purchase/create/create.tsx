@@ -173,7 +173,7 @@ export default function PurchaseCreate() {
                       <div className="inline-block space-x-1">
                         <Badge variant="outline">{weightKgs.length} plastik</Badge>
                         <Badge variant="outline">
-                          {weightKgs.reduce((acc, val) => acc + val.value, 0)} kg
+                          {weightKgs.reduce((acc, val) => acc + Number(val.value), 0)} kg
                         </Badge>
                       </div>
                     )}

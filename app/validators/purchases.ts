@@ -1,7 +1,6 @@
+import { queryValidator } from '#validators/template/query'
+import { sortValidator } from '#validators/template/sort'
 import vine from '@vinejs/vine'
-
-import { queryValidator } from './query.ts'
-import { sortValidator } from './template/sort.ts'
 
 const string = () => vine.string().trim().minLength(1).maxLength(255)
 
