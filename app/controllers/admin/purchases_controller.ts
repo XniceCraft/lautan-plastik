@@ -12,11 +12,18 @@ export default class PurchasesController {
     const start = paramsQuery?.startDate?.toSQLDate()
     const end = paramsQuery?.endDate?.toSQLDate()
 
-    const purchaseQuery = PurchaseNote.query().preload('items', (itemsBuilder) => {
-      if (paramsQuery?.plasticType) {
-        itemsBuilder.whereLike('plastic_type', `%${paramsQuery.plasticType}%`)
-      }
-    })
+    const purchaseQuery = PurchaseNote.query()
+      .preload('items', (itemsBuilder) => {
+        if (paramsQuery?.plasticType) {
+          itemsBuilder.whereLike('plastic_type', `%${paramsQuery.plasticType}%`)
+        }
+        if (paramsQuery?.sortBy === 'plasticType') {
+          itemsBuilder.orderBy('plastic_type', paramsQuery?.order ?? 'asc')
+        }
+      })
+      .withAggregate('items', (query) => {
+        query.sum('subtotal').as('total')
+      })
 
     if (start && end) {
       purchaseQuery.whereBetween('transaction_date', [start, end])
@@ -30,10 +37,20 @@ export default class PurchasesController {
       purchaseQuery.whereLike('seller_name', `%${paramsQuery.sellerName}%`)
     }
 
-    const purchaseResult = await purchaseQuery.paginate(paramsQuery?.page ?? 1, 25)
+    if (paramsQuery?.sortBy && paramsQuery.sortBy !== 'plasticType') {
+      purchaseQuery.orderBy(paramsQuery?.sortBy, paramsQuery?.order ?? 'asc')
+    }
+
+    const purchaseResult = await purchaseQuery.paginate(
+      paramsQuery?.page ?? 1,
+      paramsQuery?.pageSize ?? 25
+    )
 
     return inertia.render('admin/purchase/index/index', {
-      purchases: PurchaseNoteTransformer.paginate(purchaseResult.all(), purchaseResult.getMeta()),
+      purchases: PurchaseNoteTransformer.paginate(
+        purchaseResult.all(),
+        purchaseResult.getMeta()
+      ).useVariant('withItems'),
     })
   }
 
@@ -54,7 +71,7 @@ export default class PurchasesController {
     await purchaseNote.related('items').createMany(
       items.map(({ plasticType, weightKgs, pricePerKg }) => ({
         plasticType,
-        weightKgs: JSON.stringify(weightKgs),
+        weightKgs,
         pricePerKg: String(pricePerKg),
         subtotal: String(weightKgs.reduce((acc, item) => acc + item, 0) * pricePerKg),
       }))

@@ -24,10 +24,16 @@ export default function PurchaseIndex({
       <Head title="Nota Pembelian" />
 
       <PageHeader title="Nota Pembelian">
-        <Button render={<Link route="admin.purchases.create" />}>Tambah Nota Pembelian</Button>
+        <Button nativeButton={false} render={<Link route="admin.purchases.create" />}>
+          Tambah Nota Pembelian
+        </Button>
       </PageHeader>
 
-      <DataTable columns={purchaseColumns} data={purchases.data ?? []} />
+      <DataTable
+        columns={purchaseColumns}
+        data={purchases.data ?? []}
+        pagination={purchases.metadata}
+      />
     </AdminLayout>
   )
 }

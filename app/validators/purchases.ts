@@ -1,5 +1,8 @@
 import vine from '@vinejs/vine'
 
+import { queryValidator } from './query.ts'
+import { sortValidator } from './template/sort.ts'
+
 const string = () => vine.string().trim().minLength(1).maxLength(255)
 
 export const createPurchaseValidator = vine.create({
@@ -21,5 +24,6 @@ export const queryPurchaseValidator = vine.create({
   plasticType: string().optional(),
   startDate: vine.date({ formats: ['YYYY-MM-DD'] }).optional(),
   endDate: vine.date({ formats: ['YYYY-MM-DD'] }).optional(),
-  page: vine.number().optional(),
+  ...queryValidator(),
+  ...sortValidator(['transactionDate', 'sellerName', 'plasticType', 'total']),
 })

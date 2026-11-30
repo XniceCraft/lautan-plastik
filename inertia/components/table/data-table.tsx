@@ -1,3 +1,6 @@
+import { useCallback } from 'react'
+
+import { Button } from '@/components/ui/button'
 import {
   Table,
   TableBody,
@@ -6,20 +9,65 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { useTable, type ColumnDef, type RowData } from '@tanstack/react-table'
+import { router } from '@inertiajs/react'
+import {
+  OnChangeFn,
+  PaginationState,
+  useTable,
+  type ColumnDef,
+  type RowData,
+} from '@tanstack/react-table'
 
 import { features, type DataTableFeatures } from '@/lib/table/data-table'
+
+import type { PaginationMetadata } from '@/types/paginate'
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
+  pagination: PaginationMetadata
 }
 
-export function DataTable<TData extends RowData>({ columns, data }: DataTableProps<TData>) {
+export function DataTable<TData extends RowData>({
+  columns,
+  data,
+  pagination,
+}: DataTableProps<TData>) {
+  const onPaginationChange: OnChangeFn<PaginationState> = useCallback(
+    (updater) => {
+      const next =
+        typeof updater === 'function'
+          ? updater({
+              pageIndex: pagination.currentPage - 1,
+              pageSize: pagination.perPage,
+            })
+          : updater
+
+      router.reload({
+        method: 'get',
+        data: {
+          page: next.pageIndex + 1,
+          pageSize: pagination.perPage,
+        },
+        preserveUrl: true,
+      })
+    },
+    [pagination]
+  )
+
   const table = useTable({
     features,
     data,
     columns,
+    manualPagination: true,
+    pageCount: pagination.lastPage,
+    state: {
+      pagination: {
+        pageIndex: pagination.currentPage - 1,
+        pageSize: pagination.perPage,
+      },
+    },
+    onPaginationChange,
   })
 
   return (
@@ -58,6 +106,24 @@ export function DataTable<TData extends RowData>({ columns, data }: DataTablePro
           )}
         </TableBody>
       </Table>
+      <div className="flex items-center justify-end space-x-2 px-3 py-4">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
+        >
+          Previous
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
+        >
+          Next
+        </Button>
+      </div>
     </div>
   )
 }
