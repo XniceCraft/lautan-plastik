@@ -33,12 +33,12 @@ router
 
     router
       .group(() => {
-        router.get('/', [controllers.admin.Purchases, 'index']).as('admin.sells.index')
+        router.get('/', [controllers.admin.Purchases, 'index']).as('admin.sales.index')
 
-        router.get('/create', [controllers.admin.Purchases, 'create']).as('admin.sells.create')
-        router.post('/create', [controllers.admin.Purchases, 'store']).as('admin.sells.store')
+        router.get('/create', [controllers.admin.Purchases, 'create']).as('admin.sales.create')
+        router.post('/create', [controllers.admin.Purchases, 'store']).as('admin.sales.store')
       })
-      .prefix('/sells')
+      .prefix('/sales')
 
     router.post('logout', [controllers.Session, 'destroy'])
   })

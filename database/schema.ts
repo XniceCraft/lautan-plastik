@@ -8,16 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class PurchaseNoteItemSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'id',
-    'plasticType',
-    'pricePerKg',
-    'purchaseNoteId',
-    'subtotal',
-    'updatedAt',
-    'weightKgs',
-  ] as const
+  static $columns = ['createdAt', 'id', 'plasticType', 'pricePerKg', 'purchaseNoteId', 'subtotal', 'updatedAt', 'weightKgs'] as const
   $columns = PurchaseNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -38,14 +29,7 @@ export class PurchaseNoteItemSchema extends BaseModel {
 }
 
 export class PurchaseNoteSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'id',
-    'noteNumber',
-    'sellerName',
-    'transactionDate',
-    'updatedAt',
-  ] as const
+  static $columns = ['createdAt', 'id', 'noteNumber', 'sellerName', 'transactionDate', 'updatedAt'] as const
   $columns = PurchaseNoteSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -78,15 +62,15 @@ export class RememberMeTokenSchema extends BaseModel {
   declare updatedAt: DateTime
 }
 
-export class SellNoteItemSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'sellNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
-  $columns = SellNoteItemSchema.$columns
+export class SaleNoteItemSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'saleNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
+  $columns = SaleNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column({ isPrimary: true })
   declare id: number
   @column()
-  declare sellNoteId: number
+  declare saleNoteId: number
   @column()
   declare subtotal: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
@@ -95,17 +79,9 @@ export class SellNoteItemSchema extends BaseModel {
   declare weightKg: number
 }
 
-export class SellNoteSchema extends BaseModel {
-  static $columns = [
-    'buyerName',
-    'createdAt',
-    'id',
-    'noteNumber',
-    'pricePerKg',
-    'transactionDate',
-    'updatedAt',
-  ] as const
-  $columns = SellNoteSchema.$columns
+export class SaleNoteSchema extends BaseModel {
+  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'pricePerKg', 'transactionDate', 'updatedAt'] as const
+  $columns = SaleNoteSchema.$columns
   @column()
   declare buyerName: string
   @column.dateTime({ autoCreate: true })

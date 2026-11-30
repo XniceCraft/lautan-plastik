@@ -5,7 +5,7 @@ import vine from '@vinejs/vine'
 const string = () => vine.string().trim().minLength(1).maxLength(255)
 const positiveNumber = () => vine.number().positive()
 
-export const createSellValidator = vine.create({
+export const createSaleValidator = vine.create({
   buyerName: string(),
   pricePerKg: positiveNumber(),
   transactionDate: vine.date(),
@@ -18,7 +18,7 @@ export const createSellValidator = vine.create({
     .minLength(1),
 })
 
-export const querySellValidator = vine.create({
+export const querySaleValidator = vine.create({
   buyerName: string().optional(),
   startDate: vine.date({ formats: ['YYYY-MM-DD'] }).optional(),
   endDate: vine.date({ formats: ['YYYY-MM-DD'] }).optional(),

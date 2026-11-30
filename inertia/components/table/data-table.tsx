@@ -1,6 +1,14 @@
 import { useCallback } from 'react'
 
-import { Button } from '@/components/ui/button'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination'
 import {
   Table,
   TableBody,
@@ -106,24 +114,69 @@ export function DataTable<TData extends RowData>({
           )}
         </TableBody>
       </Table>
-      <div className="flex items-center justify-end space-x-2 px-3 py-4">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-        >
-          Next
-        </Button>
+      <div className="flex items-center justify-end px-3 py-4">
+        <Pagination className="mx-0 w-auto justify-end">
+          <PaginationContent>
+            {/* Previous */}
+            <PaginationItem>
+              <PaginationPrevious
+                onClick={(e) => { e.preventDefault(); table.previousPage() }}
+                aria-disabled={!table.getCanPreviousPage()}
+                className={!table.getCanPreviousPage() ? 'pointer-events-none opacity-50' : ''}
+              />
+            </PaginationItem>
+
+            {/* Page numbers with ellipsis */}
+            {buildPageItems(pagination.currentPage, pagination.lastPage).map((item, i) =>
+              item === 'ellipsis' ? (
+                <PaginationItem key={`ellipsis-${i}`}>
+                  <PaginationEllipsis />
+                </PaginationItem>
+              ) : (
+                <PaginationItem key={item}>
+                  <PaginationLink
+                    isActive={item === pagination.currentPage}
+                    onClick={(e) => { e.preventDefault(); table.setPageIndex(item - 1) }}
+                  >
+                    {item}
+                  </PaginationLink>
+                </PaginationItem>
+              )
+            )}
+
+            {/* Next */}
+            <PaginationItem>
+              <PaginationNext
+                onClick={(e) => { e.preventDefault(); table.nextPage() }}
+                aria-disabled={!table.getCanNextPage()}
+                className={!table.getCanNextPage() ? 'pointer-events-none opacity-50' : ''}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
     </div>
   )
+}
+
+/** Returns an array of page numbers and 'ellipsis' markers */
+function buildPageItems(current: number, total: number): (number | 'ellipsis')[] {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1)
+  }
+
+  const delta = 1 // pages around current
+  const range: (number | 'ellipsis')[] = []
+  const left = Math.max(2, current - delta)
+  const right = Math.min(total - 1, current + delta)
+
+  range.push(1)
+
+  if (left > 2) range.push('ellipsis')
+  for (let p = left; p <= right; p++) range.push(p)
+  if (right < total - 1) range.push('ellipsis')
+
+  range.push(total)
+
+  return range
 }

@@ -1,5 +1,5 @@
 import PurchaseNote from '#models/purchase_note'
-import SellNote from '#models/sell_note'
+import SaleNote from '#models/sale_note'
 import LatestTransactionTransformer from '#transformers/latest_transaction_transformer'
 import { queryDashboardValidator } from '#validators/dashboard'
 import db from '@adonisjs/lucid/services/db'
@@ -53,19 +53,19 @@ export default class DashboardController {
       .sum('jt.weight_kg as total_weight_kg')
       .first()
 
-    const incomeResult = await SellNote.query()
+    const incomeResult = await SaleNote.query()
       .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
       .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
       .sum('sell_note_items.subtotal as total')
       .first()
 
-    const incomeTotalWeightResult = await SellNote.query()
+    const incomeTotalWeightResult = await SaleNote.query()
       .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
       .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
       .sum('sell_note_items.weight_kg as total_weight_kg')
       .first()
 
-    const incomeQuery = SellNote.query()
+    const incomeQuery = SaleNote.query()
       .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
       .select(
         'sell_notes.id',

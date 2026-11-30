@@ -44,23 +44,23 @@ const routes = {
     tokens: [[0,"purchases"],[0,"create"]],
     types: placeholder as Registry['admin.purchases.store']['types'],
   },
-  'admin.sells.index': {
+  'admin.sales.index': {
     methods: ["GET","HEAD"],
-    pattern: '/sells',
-    tokens: [[0,"sells"]],
-    types: placeholder as Registry['admin.sells.index']['types'],
+    pattern: '/sales',
+    tokens: [[0,"sales"]],
+    types: placeholder as Registry['admin.sales.index']['types'],
   },
-  'admin.sells.create': {
+  'admin.sales.create': {
     methods: ["GET","HEAD"],
-    pattern: '/sells/create',
-    tokens: [[0,"sells"],[0,"create"]],
-    types: placeholder as Registry['admin.sells.create']['types'],
+    pattern: '/sales/create',
+    tokens: [[0,"sales"],[0,"create"]],
+    types: placeholder as Registry['admin.sales.create']['types'],
   },
-  'admin.sells.store': {
+  'admin.sales.store': {
     methods: ["POST"],
-    pattern: '/sells/create',
-    tokens: [[0,"sells"],[0,"create"]],
-    types: placeholder as Registry['admin.sells.store']['types'],
+    pattern: '/sales/create',
+    tokens: [[0,"sales"],[0,"create"]],
+    types: placeholder as Registry['admin.sales.store']['types'],
   },
   'session.destroy': {
     methods: ["POST"],

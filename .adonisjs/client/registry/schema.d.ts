@@ -86,9 +86,9 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'admin.sells.index': {
+  'admin.sales.index': {
     methods: ["GET","HEAD"]
-    pattern: '/sells'
+    pattern: '/sales'
     types: {
       body: {}
       paramsTuple: []
@@ -99,9 +99,9 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['index']>>>
     }
   }
-  'admin.sells.create': {
+  'admin.sales.create': {
     methods: ["GET","HEAD"]
-    pattern: '/sells/create'
+    pattern: '/sales/create'
     types: {
       body: {}
       paramsTuple: []
@@ -112,9 +112,9 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['create']>>>
     }
   }
-  'admin.sells.store': {
+  'admin.sales.store': {
     methods: ["POST"]
-    pattern: '/sells/create'
+    pattern: '/sales/create'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/purchases').createPurchaseValidator)>>
       paramsTuple: []

@@ -1,0 +1,65 @@
+import SaleNote from '#models/sale_note'
+import { NoteService } from '#services/note_service'
+import SaleNoteTransformer from '#transformers/sale_note_transformer'
+import { createSaleValidator, querySaleValidator } from '#validators/sale'
+
+import type { HttpContext } from '@adonisjs/core/http'
+
+export default class SalesController {
+  async index({ inertia, request }: HttpContext) {
+    const [_, paramsQuery] = await querySaleValidator.tryValidate(request.qs())
+
+    const start = paramsQuery?.startDate?.toSQLDate()
+    const end = paramsQuery?.endDate?.toSQLDate()
+
+    const saleQuery = SaleNote.query()
+      .preload('items')
+      .withAggregate('items', (query) => {
+        query.sum('subtotal').as('total')
+      })
+
+    if (start && end) {
+      saleQuery.whereBetween('transaction_date', [start, end])
+    } else if (start) {
+      saleQuery.where('transaction_date', '>=', start)
+    } else if (end) {
+      saleQuery.where('transaction_date', '<=', end)
+    }
+
+    if (paramsQuery?.buyerName) {
+      saleQuery.whereLike('buyerName', `%${paramsQuery.buyerName}%`)
+    }
+    const saleResult = await saleQuery.paginate(paramsQuery?.page ?? 1, paramsQuery?.pageSize ?? 25)
+
+    return inertia.render('admin/sale/index/index', {
+      sales: SaleNoteTransformer.paginate(saleResult.all(), saleResult.getMeta()).useVariant(
+        'withItems'
+      ),
+    })
+  }
+
+  async create({ inertia }: HttpContext) {
+    return inertia.render('admin/sale/create/create', {})
+  }
+
+  async store({ request, response }: HttpContext) {
+    const { buyerName, transactionDate, items, pricePerKg } =
+      await request.validateUsing(createSaleValidator)
+
+    const purchaseNote = await SaleNote.create({
+      noteNumber: NoteService.generateNote({ type: 'income' }),
+      buyerName,
+      pricePerKg: String(pricePerKg),
+      transactionDate,
+    })
+
+    await purchaseNote.related('items').createMany(
+      items.map(({ weightKg }) => ({
+        weightKg,
+        subtotal: String(weightKg * pricePerKg),
+      }))
+    )
+
+    return response.redirect().toRoute('admin.sales.index')
+  }
+}

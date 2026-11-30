@@ -10,9 +10,9 @@ export type ScannedRoutes = {
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
-    'admin.sells.index': { paramsTuple?: []; params?: {} }
-    'admin.sells.create': { paramsTuple?: []; params?: {} }
-    'admin.sells.store': { paramsTuple?: []; params?: {} }
+    'admin.sales.index': { paramsTuple?: []; params?: {} }
+    'admin.sales.create': { paramsTuple?: []; params?: {} }
+    'admin.sales.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -20,21 +20,21 @@ export type ScannedRoutes = {
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
-    'admin.sells.index': { paramsTuple?: []; params?: {} }
-    'admin.sells.create': { paramsTuple?: []; params?: {} }
+    'admin.sales.index': { paramsTuple?: []; params?: {} }
+    'admin.sales.create': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'auth.login': { paramsTuple?: []; params?: {} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
-    'admin.sells.index': { paramsTuple?: []; params?: {} }
-    'admin.sells.create': { paramsTuple?: []; params?: {} }
+    'admin.sales.index': { paramsTuple?: []; params?: {} }
+    'admin.sales.create': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.login.store': { paramsTuple?: []; params?: {} }
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
-    'admin.sells.store': { paramsTuple?: []; params?: {} }
+    'admin.sales.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
 }
