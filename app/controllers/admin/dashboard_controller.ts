@@ -54,27 +54,27 @@ export default class DashboardController {
       .first()
 
     const incomeResult = await SaleNote.query()
-      .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
-      .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
-      .sum('sell_note_items.subtotal as total')
+      .join('sale_note_items', 'sale_note_items.sale_note_id', 'sale_notes.id')
+      .whereBetween('sale_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
+      .sum('sale_note_items.subtotal as total')
       .first()
 
     const incomeTotalWeightResult = await SaleNote.query()
-      .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
-      .whereBetween('sell_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
-      .sum('sell_note_items.weight_kg as total_weight_kg')
+      .join('sale_note_items', 'sale_note_items.sale_note_id', 'sale_notes.id')
+      .whereBetween('sale_notes.transaction_date', getBetween(paramsQuery?.range ?? 'today'))
+      .sum('sale_note_items.weight_kg as total_weight_kg')
       .first()
 
     const incomeQuery = SaleNote.query()
-      .join('sell_note_items', 'sell_note_items.sell_note_id', 'sell_notes.id')
+      .join('sale_note_items', 'sale_note_items.sale_note_id', 'sale_notes.id')
       .select(
-        'sell_notes.id',
-        'sell_notes.note_number',
-        'sell_notes.transaction_date',
+        'sale_notes.id',
+        'sale_notes.note_number',
+        'sale_notes.transaction_date',
         db.raw(`'income' as type`),
-        db.raw('SUM(sell_note_items.subtotal) as total')
+        db.raw('SUM(sale_note_items.subtotal) as total')
       )
-      .groupBy('sell_notes.id')
+      .groupBy('sale_notes.id')
       .toSQL()
 
     const outcomeQuery = PurchaseNote.query()
@@ -103,12 +103,12 @@ export default class DashboardController {
     const [incomeChart] = await db.rawQuery<DBRawQueryType<{ date: string; total: string }[]>>(
       `
       SELECT
-        DATE_FORMAT(sell_notes.transaction_date, '%Y-%m-%d') AS date,
-        CAST(SUM(sell_note_items.subtotal) AS DECIMAL(15,2)) AS total
-      FROM sell_notes
-      JOIN sell_note_items ON sell_note_items.sell_note_id = sell_notes.id
-      WHERE sell_notes.transaction_date BETWEEN ? AND ?
-      GROUP BY DATE_FORMAT(sell_notes.transaction_date, '%Y-%m-%d')
+        DATE_FORMAT(sale_notes.transaction_date, '%Y-%m-%d') AS date,
+        CAST(SUM(sale_note_items.subtotal) AS DECIMAL(15,2)) AS total
+      FROM sale_notes
+      JOIN sale_note_items ON sale_note_items.sale_note_id = sale_notes.id
+      WHERE sale_notes.transaction_date BETWEEN ? AND ?
+      GROUP BY DATE_FORMAT(sale_notes.transaction_date, '%Y-%m-%d')
       ORDER BY date ASC
     `,
       getBetween(paramsQuery?.range ?? 'today')
