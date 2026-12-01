@@ -21,7 +21,16 @@ export class PlasticSeedSchema extends BaseModel {
 }
 
 export class PurchaseNoteItemSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'plasticType', 'pricePerKg', 'purchaseNoteId', 'subtotal', 'updatedAt', 'weightKgs'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'plasticType',
+    'pricePerKg',
+    'purchaseNoteId',
+    'subtotal',
+    'updatedAt',
+    'weightKgs',
+  ] as const
   $columns = PurchaseNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -42,7 +51,14 @@ export class PurchaseNoteItemSchema extends BaseModel {
 }
 
 export class PurchaseNoteSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'noteNumber', 'sellerName', 'transactionDate', 'updatedAt'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'noteNumber',
+    'sellerName',
+    'transactionDate',
+    'updatedAt',
+  ] as const
   $columns = PurchaseNoteSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -76,7 +92,16 @@ export class RememberMeTokenSchema extends BaseModel {
 }
 
 export class SaleNoteItemSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'plasticSeedId', 'pricePerKg', 'saleNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
+  static $columns = [
+    'createdAt',
+    'id',
+    'plasticSeedId',
+    'pricePerKg',
+    'saleNoteId',
+    'subtotal',
+    'updatedAt',
+    'weightKg',
+  ] as const
   $columns = SaleNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -97,7 +122,14 @@ export class SaleNoteItemSchema extends BaseModel {
 }
 
 export class SaleNoteSchema extends BaseModel {
-  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'transactionDate', 'updatedAt'] as const
+  static $columns = [
+    'buyerName',
+    'createdAt',
+    'id',
+    'noteNumber',
+    'transactionDate',
+    'updatedAt',
+  ] as const
   $columns = SaleNoteSchema.$columns
   @column()
   declare buyerName: string
