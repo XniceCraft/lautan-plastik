@@ -1,7 +1,9 @@
+import PlasticSeed from '#models/plastic_seed'
 import SaleNote from '#models/sale_note'
 import { NoteService } from '#services/note_service'
 import SaleNoteTransformer from '#transformers/sale_note_transformer'
 import { createSaleValidator, querySaleValidator } from '#validators/sale'
+import db from '@adonisjs/lucid/services/db'
 
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -43,22 +45,53 @@ export default class SalesController {
   }
 
   async store({ request, response }: HttpContext) {
-    const { buyerName, transactionDate, items, pricePerKg } =
-      await request.validateUsing(createSaleValidator)
+    const { buyerName, transactionDate, items } = await request.validateUsing(createSaleValidator)
 
-    const purchaseNote = await SaleNote.create({
-      noteNumber: NoteService.generateNote({ type: 'income' }),
-      buyerName,
-      pricePerKg: String(pricePerKg),
-      transactionDate,
+    await db.transaction(async (trx) => {
+      const saleNote = await SaleNote.create(
+        {
+          noteNumber: NoteService.generateNote({ type: 'income' }),
+          buyerName,
+          transactionDate,
+        },
+        { client: trx }
+      )
+
+      const newSeedCache = new Map<string, number>()
+      const saleItems = []
+
+      for (const { weightKg, pricePerKg, plasticSeed } of items) {
+        let plasticSeedId: number
+
+        if (plasticSeed.type === 'new') {
+          const seedName = plasticSeed.value.trim()
+          const cachedId = newSeedCache.get(seedName)
+
+          if (cachedId !== undefined) {
+            plasticSeedId = cachedId
+          } else {
+            const createdSeed = await PlasticSeed.firstOrCreate(
+              { name: seedName },
+              { name: seedName },
+              { client: trx }
+            )
+            newSeedCache.set(seedName, createdSeed.id)
+            plasticSeedId = createdSeed.id
+          }
+        } else {
+          plasticSeedId = plasticSeed.value
+        }
+
+        saleItems.push({
+          plasticSeedId,
+          weightKg,
+          pricePerKg: String(pricePerKg),
+          subtotal: String(weightKg * pricePerKg),
+        })
+      }
+
+      await saleNote.related('items').createMany(saleItems)
     })
-
-    await purchaseNote.related('items').createMany(
-      items.map(({ weightKg }) => ({
-        weightKg,
-        subtotal: String(weightKg * pricePerKg),
-      }))
-    )
 
     return response.redirect().toRoute('admin.sales.index')
   }

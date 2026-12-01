@@ -7,6 +7,19 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class PlasticSeedSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
+  $columns = PlasticSeedSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class PurchaseNoteItemSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'plasticType', 'pricePerKg', 'purchaseNoteId', 'subtotal', 'updatedAt', 'weightKgs'] as const
   $columns = PurchaseNoteItemSchema.$columns
@@ -63,12 +76,16 @@ export class RememberMeTokenSchema extends BaseModel {
 }
 
 export class SaleNoteItemSchema extends BaseModel {
-  static $columns = ['createdAt', 'id', 'saleNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
+  static $columns = ['createdAt', 'id', 'plasticSeedId', 'pricePerKg', 'saleNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
   $columns = SaleNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare plasticSeedId: number
+  @column()
+  declare pricePerKg: string
   @column()
   declare saleNoteId: number
   @column()
@@ -80,7 +97,7 @@ export class SaleNoteItemSchema extends BaseModel {
 }
 
 export class SaleNoteSchema extends BaseModel {
-  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'pricePerKg', 'transactionDate', 'updatedAt'] as const
+  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'transactionDate', 'updatedAt'] as const
   $columns = SaleNoteSchema.$columns
   @column()
   declare buyerName: string
@@ -90,8 +107,6 @@ export class SaleNoteSchema extends BaseModel {
   declare id: number
   @column()
   declare noteNumber: string
-  @column()
-  declare pricePerKg: string
   @column.date()
   declare transactionDate: DateTime
   @column.dateTime({ autoCreate: true, autoUpdate: true })

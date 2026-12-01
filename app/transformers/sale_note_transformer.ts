@@ -6,7 +6,7 @@ import type SaleNote from '#models/sale_note'
 export default class SaleNoteTransformer extends BaseTransformer<SaleNote> {
   toObject() {
     return {
-      ...this.pick(this.resource, ['id', 'noteNumber', 'pricePerKg']),
+      ...this.pick(this.resource, ['id', 'noteNumber', 'buyerName']),
       transactionDate: this.resource.transactionDate.toString(),
     }
   }

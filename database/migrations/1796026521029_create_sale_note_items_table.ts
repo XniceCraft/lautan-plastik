@@ -13,8 +13,16 @@ export default class extends BaseSchema {
         .references('id')
         .inTable('sale_notes')
         .onDelete('CASCADE')
+      table
+        .integer('plastic_seed_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('plastic_seeds')
+        .onDelete('CASCADE')
 
       table.float('weight_kg').notNullable()
+      table.decimal('price_per_kg', 15, 2).notNullable()
       table.decimal('subtotal', 15, 2).notNullable()
 
       table.timestamp('created_at')
