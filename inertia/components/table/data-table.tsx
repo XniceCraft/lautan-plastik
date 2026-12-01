@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import {
   Pagination,
   PaginationContent,
@@ -18,6 +19,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { router } from '@inertiajs/react'
+import { ExclamationMarkIcon } from '@phosphor-icons/react/ssr'
 import {
   OnChangeFn,
   PaginationState,
@@ -108,7 +110,14 @@ export function DataTable<TData extends RowData>({
           ) : (
             <TableRow>
               <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <ExclamationMarkIcon />
+                    </EmptyMedia>
+                    <EmptyTitle>Tidak ada data</EmptyTitle>
+                  </EmptyHeader>
+                </Empty>
               </TableCell>
             </TableRow>
           )}

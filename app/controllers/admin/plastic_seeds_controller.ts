@@ -19,8 +19,16 @@ export default class PlasticSeedsController {
     })
   }
 
-  async store({ request, response }: HttpContext) {
+  async store({ request, response, session }: HttpContext) {
     const { name } = await request.validateUsing(upsertPlasticSeedValidator)
+
+    const exist = await PlasticSeed.findBy('name', name)
+    if (exist) {
+      session.flash('inputErrorsBag', {
+        name: 'Duplicated name',
+      })
+      return response.redirect().back()
+    }
 
     await PlasticSeed.create({ name })
 

@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input'
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
-  ResponsiveDialogFooter,
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from '@/components/ui/responsive-dialog'
@@ -37,6 +36,7 @@ export function UpsertModal({ ref }: { ref: Ref<UpsertPlasticSeedModalRef> }) {
   const {
     control,
     handleSubmit,
+    reset,
     formState: { isSubmitting },
     setError,
   } = useForm<UpsertPlasticSeedSchema>({
@@ -60,6 +60,11 @@ export function UpsertModal({ ref }: { ref: Ref<UpsertPlasticSeedModalRef> }) {
                 setError(field as keyof UpsertPlasticSeedSchema, { message })
               })
             },
+            onSuccess: () => {
+              setOpen(false)
+              setState(null)
+              reset()
+            },
           }
         )
       }
@@ -76,11 +81,16 @@ export function UpsertModal({ ref }: { ref: Ref<UpsertPlasticSeedModalRef> }) {
                 setError(field as keyof UpsertPlasticSeedSchema, { message })
               })
             },
+            onSuccess: () => {
+              setOpen(false)
+              setState(null)
+              reset()
+            },
           }
         )
       }
     },
-    [router, setError, state]
+    [router, setError, state, reset]
   )
 
   useImperativeHandle(
@@ -89,9 +99,15 @@ export function UpsertModal({ ref }: { ref: Ref<UpsertPlasticSeedModalRef> }) {
       open: (arg) => {
         setState(arg)
         setOpen(true)
+
+        if (arg?.mode === 'edit') {
+          reset({ name: arg.plasticSeed.name })
+        } else {
+          reset()
+        }
       },
     }),
-    []
+    [reset]
   )
 
   return (
@@ -135,6 +151,7 @@ export function UpsertModal({ ref }: { ref: Ref<UpsertPlasticSeedModalRef> }) {
                 onClick={() => {
                   setOpen(false)
                   setState(null)
+                  reset()
                 }}
               >
                 <XIcon />

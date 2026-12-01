@@ -4,7 +4,9 @@ import { TransactionChart } from './_components/transaction-chart'
 import { PageHeader } from '@/components/header/page-header'
 import { AdminLayout } from '@/components/layout/admin-layout'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Head } from '@inertiajs/react'
+import { ExclamationMarkIcon } from '@phosphor-icons/react/ssr'
 
 import { formatCurrency } from '@/lib/utils/currency'
 
@@ -103,7 +105,18 @@ export default function Dashboard({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <LatestTransactionTable data={latestTransaction} />
+          {latestTransaction.length === 0 ? (
+            <Empty className="border border-dashed bg-white">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <ExclamationMarkIcon />
+                </EmptyMedia>
+                <EmptyTitle>Belum ada transaksi terkini</EmptyTitle>
+              </EmptyHeader>
+            </Empty>
+          ) : (
+            <LatestTransactionTable data={latestTransaction} />
+          )}
         </CardContent>
       </Card>
     </AdminLayout>
