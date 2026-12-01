@@ -16,11 +16,12 @@ declare module '@adonisjs/inertia/types' {
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
     'admin/dashboard/_components/transaction-chart': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/transaction-chart.tsx'))['default']>
     'admin/dashboard/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/dashboard.tsx'))['default']>
+    'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
     'admin/plastic-seed/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/index.tsx'))['default']>
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
     'admin/purchase/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/index/index.tsx'))['default']>
-    'admin/sale/create/_components/sale-item': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/_components/sale-item.tsx'))['default']>
+    'admin/sale/create/_components/plastic-seed-field': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/_components/plastic-seed-field.tsx'))['default']>
     'admin/sale/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/create.tsx'))['default']>
     'admin/sale/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/sale/index/index.tsx'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.tsx'))['default']>
@@ -29,6 +30,5 @@ declare module '@adonisjs/inertia/types' {
     'errors/unauthenticated': ExtractProps<(typeof import('../../inertia/pages/errors/unauthenticated.tsx'))['default']>
     'errors/unauthorized': ExtractProps<(typeof import('../../inertia/pages/errors/unauthorized.tsx'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
-    'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
   }
 }

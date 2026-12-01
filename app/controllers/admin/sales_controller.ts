@@ -1,6 +1,7 @@
 import PlasticSeed from '#models/plastic_seed'
 import SaleNote from '#models/sale_note'
 import { NoteService } from '#services/note_service'
+import PlasticSeedTransformer from '#transformers/plastic_seed_transformer'
 import SaleNoteTransformer from '#transformers/sale_note_transformer'
 import { createSaleValidator, querySaleValidator } from '#validators/sale'
 import db from '@adonisjs/lucid/services/db'
@@ -41,7 +42,11 @@ export default class SalesController {
   }
 
   async create({ inertia }: HttpContext) {
-    return inertia.render('admin/sale/create/create', {})
+    const plasticSeeds = await PlasticSeed.query().orderBy('name', 'desc')
+
+    return inertia.render('admin/sale/create/create', {
+      plasticSeeds: PlasticSeedTransformer.transform(plasticSeeds),
+    })
   }
 
   async store({ request, response }: HttpContext) {

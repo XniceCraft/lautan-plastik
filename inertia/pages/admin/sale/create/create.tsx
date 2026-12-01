@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 
+import { PlasticSeedCombobox } from './_components/plastic-seed-field'
 import { PageHeader } from '@/components/header/page-header'
 import { AdminLayout } from '@/components/layout/admin-layout'
 import { Button } from '@/components/ui/button'
@@ -19,13 +20,18 @@ import { Separator } from '@/components/ui/separator'
 import { useRouter } from '@adonisjs/inertia/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Head } from '@inertiajs/react'
-import { BooksIcon, FloppyDiskIcon, TrashIcon } from '@phosphor-icons/react/ssr'
+import { BooksIcon, FloppyDiskIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react/ssr'
 import { format } from 'date-fns'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 
 import { createSaleSchema, type CreateSaleSchema } from '@/lib/schema/sale'
 
-export default function PurchaseCreate() {
+import type { InertiaProps } from '@/types'
+import type { Data } from '@generated/data'
+
+export default function PurchaseCreate({
+  plasticSeeds,
+}: InertiaProps<{ plasticSeeds: Data.PlasticSeed[] }>) {
   const router = useRouter()
   const {
     control,
@@ -55,7 +61,7 @@ export default function PurchaseCreate() {
       }
 
       router.visit(
-        { route: 'admin.purchases.store' },
+        { route: 'admin.sales.store' },
         {
           method: 'post',
           data: newData,
@@ -174,7 +180,46 @@ export default function PurchaseCreate() {
               </CardHeader>
 
               <CardContent>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  <Controller
+                    name={`items.${index}.plasticSeed`}
+                    control={control}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor={controllerField.name}>Tipe Biji Plastik</FieldLabel>
+                        <PlasticSeedCombobox
+                          id={controllerField.name}
+                          value={controllerField.value}
+                          onChange={controllerField.onChange}
+                          options={plasticSeeds}
+                          invalid={!!fieldState.invalid}
+                        />
+                      </Field>
+                    )}
+                  />
+                  <Controller
+                    name={`items.${index}.weightKg`}
+                    control={control}
+                    render={({ field: controllerField, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor={controllerField.name}>Berat (kg)</FieldLabel>
+                        <InputGroup>
+                          <InputGroupAddon>
+                            <InputGroupText>Kg</InputGroupText>
+                          </InputGroupAddon>
+                          <InputGroupInput
+                            {...controllerField}
+                            id={controllerField.name}
+                            type="number"
+                            min={0}
+                            step={1}
+                            required
+                            aria-invalid={fieldState.invalid}
+                          />
+                        </InputGroup>
+                      </Field>
+                    )}
+                  />
                   <Controller
                     name={`items.${index}.pricePerKg`}
                     control={control}
@@ -203,10 +248,15 @@ export default function PurchaseCreate() {
               </CardContent>
             </Card>
           ))}
-          {/* <Button type="button" onClick={() => append({ weightKg: 0, pricePerKg: 0 })}>
+          <Button
+            type="button"
+            onClick={() =>
+              append({ plasticSeed: { type: 'new', value: '' }, weightKg: 0, pricePerKg: 0 })
+            }
+          >
             <PlusIcon />
             Tambah Item Baru
-          </Button> */}
+          </Button>
         </FieldSet>
         {errors.items?.root && <FieldError errors={[errors.items.root]} />}
         <Separator />

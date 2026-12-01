@@ -15,19 +15,14 @@ type DBRawQueryType<T> = [T, string]
 function getBetween(
   range: Exclude<Infer<typeof queryDashboardValidator>['range'], undefined>
 ): [string, string] {
+  const end = DateTime.now().endOf('day').plus({ days: 1 }).toISODate()
   switch (range) {
     case 'today':
-      return [DateTime.now().startOf('day').toISODate(), DateTime.now().endOf('day').toISODate()]
+      return [DateTime.now().startOf('day').toISODate(), end]
     case 'week':
-      return [
-        DateTime.now().minus({ weeks: 1 }).startOf('day').toISODate(),
-        DateTime.now().endOf('day').toISODate(),
-      ]
+      return [DateTime.now().minus({ weeks: 1 }).startOf('day').toISODate(), end]
     case 'month':
-      return [
-        DateTime.now().minus({ months: 1 }).startOf('day').toISODate(),
-        DateTime.now().endOf('day').toISODate(),
-      ]
+      return [DateTime.now().minus({ months: 1 }).startOf('day').toISODate(), end]
   }
 }
 

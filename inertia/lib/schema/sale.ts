@@ -3,7 +3,7 @@ import { z } from 'zod/mini'
 export const createSaleItemSchema = z.object({
   plasticSeed: z.discriminatedUnion('type', [
     z.object({ type: z.literal('existing'), value: z.number() }),
-    z.object({ type: z.literal('new'), value: z.string() }),
+    z.object({ type: z.literal('new'), value: z.string().check(z.minLength(1), z.maxLength(255)) }),
   ]),
   weightKg: z.coerce.number<number>().check(z.gt(0, 'Berat harus valid')),
   pricePerKg: z.coerce.number<number>().check(z.gt(0, 'Harga per kilogram harus valid')),
