@@ -6,6 +6,7 @@
 export const controllers = {
   admin: {
     Dashboard: () => import('#controllers/admin/dashboard_controller'),
+    PlasticSeeds: () => import('#controllers/admin/plastic_seeds_controller'),
     Purchases: () => import('#controllers/admin/purchases_controller'),
     Sales: () => import('#controllers/admin/sales_controller'),
   },

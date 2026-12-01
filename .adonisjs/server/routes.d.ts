@@ -13,6 +13,10 @@ export type ScannedRoutes = {
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
     'admin.sales.store': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.store': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.plastic-seed.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -22,6 +26,7 @@ export type ScannedRoutes = {
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'auth.login': { paramsTuple?: []; params?: {} }
@@ -30,12 +35,20 @@ export type ScannedRoutes = {
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.login.store': { paramsTuple?: []; params?: {} }
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
     'admin.sales.store': { paramsTuple?: []; params?: {} }
+    'admin.plastic-seed.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  DELETE: {
+    'admin.plastic-seed.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

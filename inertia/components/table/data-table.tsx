@@ -80,13 +80,13 @@ export function DataTable<TData extends RowData>({
 
   return (
     <div className="overflow-hidden rounded-md border">
-      <Table>
+      <Table className="bg-white">
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => {
                 return (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} style={{ width: `${header.getSize()}rem` }}>
                     {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                   </TableHead>
                 )
@@ -120,7 +120,10 @@ export function DataTable<TData extends RowData>({
             {/* Previous */}
             <PaginationItem>
               <PaginationPrevious
-                onClick={(e) => { e.preventDefault(); table.previousPage() }}
+                onClick={(e) => {
+                  e.preventDefault()
+                  table.previousPage()
+                }}
                 aria-disabled={!table.getCanPreviousPage()}
                 className={!table.getCanPreviousPage() ? 'pointer-events-none opacity-50' : ''}
               />
@@ -136,7 +139,10 @@ export function DataTable<TData extends RowData>({
                 <PaginationItem key={item}>
                   <PaginationLink
                     isActive={item === pagination.currentPage}
-                    onClick={(e) => { e.preventDefault(); table.setPageIndex(item - 1) }}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      table.setPageIndex(item - 1)
+                    }}
                   >
                     {item}
                   </PaginationLink>
@@ -147,7 +153,10 @@ export function DataTable<TData extends RowData>({
             {/* Next */}
             <PaginationItem>
               <PaginationNext
-                onClick={(e) => { e.preventDefault(); table.nextPage() }}
+                onClick={(e) => {
+                  e.preventDefault()
+                  table.nextPage()
+                }}
                 aria-disabled={!table.getCanNextPage()}
                 className={!table.getCanNextPage() ? 'pointer-events-none opacity-50' : ''}
               />

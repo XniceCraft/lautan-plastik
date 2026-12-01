@@ -16,6 +16,7 @@ import {
   ArrowDownLeftIcon,
   ArrowUpRightIcon,
   HouseIcon,
+  BeerBottleIcon,
 } from '@phosphor-icons/react/ssr'
 
 import type { NavigationGroupProps } from './types'
@@ -31,6 +32,10 @@ const adminSidebarNavigations: NavigationGroupProps[] = [
       { label: 'Pembelian (Masuk)', href: 'admin.purchases.index', icon: ArrowDownLeftIcon },
       { label: 'Penjualan (Keluar)', href: 'admin.sales.index', icon: ArrowUpRightIcon },
     ],
+  },
+  {
+    label: 'Benda',
+    items: [{ label: 'Biji Plastik', href: 'admin.plastic-seed.index', icon: BeerBottleIcon }],
   },
 ]
 

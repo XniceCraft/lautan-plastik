@@ -19,6 +19,12 @@ export interface ApiDefinition {
       create: typeof routes['admin.sales.create']
       store: typeof routes['admin.sales.store']
     }
+    plasticSeed: {
+      index: typeof routes['admin.plastic-seed.index']
+      store: typeof routes['admin.plastic-seed.store']
+      update: typeof routes['admin.plastic-seed.update']
+      destroy: typeof routes['admin.plastic-seed.destroy']
+    }
   }
   session: {
     destroy: typeof routes['session.destroy']

@@ -75,7 +75,7 @@ export interface Registry {
   }
   'admin.purchases.store': {
     methods: ["POST"]
-    pattern: '/purchases/create'
+    pattern: '/purchases'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/purchases').createPurchaseValidator)>>
       paramsTuple: []
@@ -114,7 +114,7 @@ export interface Registry {
   }
   'admin.sales.store': {
     methods: ["POST"]
-    pattern: '/sales/create'
+    pattern: '/sales'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/sale').createSaleValidator)>>
       paramsTuple: []
@@ -123,6 +123,58 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.plastic-seed.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/plastic-seeds'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['index']>>>
+    }
+  }
+  'admin.plastic-seed.store': {
+    methods: ["POST"]
+    pattern: '/plastic-seeds'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/plastic_seed').upsertPlasticSeedValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/plastic_seed').upsertPlasticSeedValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.plastic-seed.update': {
+    methods: ["PUT"]
+    pattern: '/plastic-seeds/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/plastic_seed').upsertPlasticSeedValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/plastic_seed').upsertPlasticSeedValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.plastic-seed.destroy': {
+    methods: ["DELETE"]
+    pattern: '/plastic-seeds/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['destroy']>>>
     }
   }
   'session.destroy': {

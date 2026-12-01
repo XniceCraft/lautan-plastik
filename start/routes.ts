@@ -27,7 +27,7 @@ router
         router.get('/', [controllers.admin.Purchases, 'index']).as('admin.purchases.index')
 
         router.get('/create', [controllers.admin.Purchases, 'create']).as('admin.purchases.create')
-        router.post('/create', [controllers.admin.Purchases, 'store']).as('admin.purchases.store')
+        router.post('/', [controllers.admin.Purchases, 'store']).as('admin.purchases.store')
       })
       .prefix('/purchases')
 
@@ -36,9 +36,23 @@ router
         router.get('/', [controllers.admin.Sales, 'index']).as('admin.sales.index')
 
         router.get('/create', [controllers.admin.Sales, 'create']).as('admin.sales.create')
-        router.post('/create', [controllers.admin.Sales, 'store']).as('admin.sales.store')
+        router.post('/', [controllers.admin.Sales, 'store']).as('admin.sales.store')
       })
       .prefix('/sales')
+
+    router
+      .group(() => {
+        router.get('/', [controllers.admin.PlasticSeeds, 'index']).as('admin.plastic-seed.index')
+
+        router.post('/', [controllers.admin.PlasticSeeds, 'store']).as('admin.plastic-seed.store')
+        router
+          .put('/:id', [controllers.admin.PlasticSeeds, 'update'])
+          .as('admin.plastic-seed.update')
+        router
+          .delete('/:id', [controllers.admin.PlasticSeeds, 'destroy'])
+          .as('admin.plastic-seed.destroy')
+      })
+      .prefix('/plastic-seeds')
 
     router.post('logout', [controllers.Session, 'destroy'])
   })

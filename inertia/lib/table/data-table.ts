@@ -3,6 +3,7 @@ import {
   columnVisibilityFeature,
   createFilteredRowModel,
   createSortedRowModel,
+  columnSizingFeature,
   filterFn_includesString,
   rowPaginationFeature,
   rowSelectionFeature,
@@ -20,6 +21,7 @@ export const features = tableFeatures({
   rowSortingFeature,
   filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
+  columnSizingFeature,
   filterFns: { includesString: filterFn_includesString },
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 })
