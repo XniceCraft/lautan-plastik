@@ -16,6 +16,7 @@ declare module '@adonisjs/inertia/types' {
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
     'admin/dashboard/_components/transaction-chart': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/transaction-chart.tsx'))['default']>
     'admin/dashboard/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/dashboard.tsx'))['default']>
+    'admin/plastic-seed/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/delete-modal.tsx'))['default']>
     'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
     'admin/plastic-seed/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/index.tsx'))['default']>
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
@@ -24,6 +25,7 @@ declare module '@adonisjs/inertia/types' {
     'admin/sale/create/_components/plastic-seed-field': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/_components/plastic-seed-field.tsx'))['default']>
     'admin/sale/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/create.tsx'))['default']>
     'admin/sale/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/sale/index/index.tsx'))['default']>
+    'auth/_components/password-field': ExtractProps<(typeof import('../../inertia/pages/auth/_components/password-field.tsx'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.tsx'))['default']>
     'errors/not-found': ExtractProps<(typeof import('../../inertia/pages/errors/not-found.tsx'))['default']>
     'errors/server-error': ExtractProps<(typeof import('../../inertia/pages/errors/server-error.tsx'))['default']>

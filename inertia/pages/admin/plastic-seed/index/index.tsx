@@ -1,5 +1,6 @@
-import { useMemo, useRef } from 'react'
+import { useRef } from 'react'
 
+import { DeleteModal, DeletePlasticSeedModalRef } from './_components/delete-modal'
 import { UpsertModal, UpsertPlasticSeedModalRef } from './_components/upsert-modal'
 import { PageHeader } from '@/components/header/page-header'
 import { AdminLayout } from '@/components/layout/admin-layout'
@@ -8,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Data } from '@generated/data'
 import { Head } from '@inertiajs/react'
 
-import { getPlasticSeedColumns } from '@/lib/table/plastic-seed'
+import { usePlasticSeedColumns } from '@/lib/table/plastic-seed'
 
 import type { InertiaProps } from '@/types'
 import type { Paginate } from '@/types/paginate'
@@ -16,27 +17,22 @@ import type { Paginate } from '@/types/paginate'
 export default function PlasticSeedIndex({
   plasticSeeds,
 }: InertiaProps<{ plasticSeeds: Paginate<Data.PlasticSeed[]> }>) {
-  const modalRef = useRef<UpsertPlasticSeedModalRef>(null)
+  const upsertModalRef = useRef<UpsertPlasticSeedModalRef>(null)
+  const deleteModalRef = useRef<DeletePlasticSeedModalRef>(null)
 
-  const columns = useMemo(
-    () =>
-      getPlasticSeedColumns((plasticSeed: Data.PlasticSeed) => {
-        modalRef.current?.open({ mode: 'edit', plasticSeed })
-      }),
-    []
-  )
+  const columns = usePlasticSeedColumns({ upsertModalRef, deleteModalRef })
 
   return (
     <AdminLayout
       breadcrumbs={[
         { label: 'Dashboard', href: '/' },
-        { label: 'Biji Plastic', href: '/plastic-seed' },
+        { label: 'Biji Plastik', href: '/plastic-seed' },
       ]}
     >
       <Head title="Biji Plastik" />
 
       <PageHeader title="Biji Plastik">
-        <Button onClick={() => modalRef.current?.open({ mode: 'create' })}>
+        <Button onClick={() => upsertModalRef.current?.open({ mode: 'create' })}>
           Tambah Biji Plastik
         </Button>
       </PageHeader>
@@ -47,7 +43,8 @@ export default function PlasticSeedIndex({
         pagination={plasticSeeds.metadata}
       />
 
-      <UpsertModal ref={modalRef} />
+      <UpsertModal ref={upsertModalRef} />
+      <DeleteModal ref={deleteModalRef} />
     </AdminLayout>
   )
 }
