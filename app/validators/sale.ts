@@ -16,7 +16,7 @@ const plasticSeedGroup = vine.group([
   }),
 ])
 
-export const createSaleValidator = vine.create({
+export const upsertSaleValidator = vine.create({
   buyerName: string(),
   transactionDate: vine.date(),
   items: vine

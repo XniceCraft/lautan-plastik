@@ -44,6 +44,18 @@ const routes = {
     tokens: [[0,"purchases"]],
     types: placeholder as Registry['admin.purchases.store']['types'],
   },
+  'admin.purchases.edit': {
+    methods: ["GET","HEAD"],
+    pattern: '/purchases/:id',
+    tokens: [[0,"purchases"],[1,"id"]],
+    types: placeholder as Registry['admin.purchases.edit']['types'],
+  },
+  'admin.purchases.update': {
+    methods: ["PUT"],
+    pattern: '/purchases/:id',
+    tokens: [[0,"purchases"],[1,"id"]],
+    types: placeholder as Registry['admin.purchases.update']['types'],
+  },
   'admin.purchases.destroy': {
     methods: ["DELETE"],
     pattern: '/purchases/:id',
@@ -73,6 +85,18 @@ const routes = {
     pattern: '/sales',
     tokens: [[0,"sales"]],
     types: placeholder as Registry['admin.sales.store']['types'],
+  },
+  'admin.sales.edit': {
+    methods: ["GET","HEAD"],
+    pattern: '/sales/:id',
+    tokens: [[0,"sales"],[1,"id"]],
+    types: placeholder as Registry['admin.sales.edit']['types'],
+  },
+  'admin.sales.update': {
+    methods: ["PUT"],
+    pattern: '/sales/:id',
+    tokens: [[0,"sales"],[1,"id"]],
+    types: placeholder as Registry['admin.sales.update']['types'],
   },
   'admin.sales.destroy': {
     methods: ["DELETE"],

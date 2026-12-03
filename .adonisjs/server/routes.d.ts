@@ -10,11 +10,15 @@ export type ScannedRoutes = {
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
+    'admin.purchases.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.purchases.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.purchases.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.purchases.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
     'admin.sales.store': { paramsTuple?: []; params?: {} }
+    'admin.sales.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.sales.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
@@ -28,9 +32,11 @@ export type ScannedRoutes = {
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
+    'admin.purchases.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.purchases.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
+    'admin.sales.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
@@ -39,9 +45,11 @@ export type ScannedRoutes = {
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
     'admin.purchases.create': { paramsTuple?: []; params?: {} }
+    'admin.purchases.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.purchases.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.index': { paramsTuple?: []; params?: {} }
     'admin.sales.create': { paramsTuple?: []; params?: {} }
+    'admin.sales.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
@@ -52,13 +60,15 @@ export type ScannedRoutes = {
     'admin.plastic-seed.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
+  PUT: {
+    'admin.purchases.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.sales.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
   DELETE: {
     'admin.purchases.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.sales.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-  }
-  PUT: {
-    'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

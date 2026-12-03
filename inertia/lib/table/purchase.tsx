@@ -80,7 +80,11 @@ export function usePurchaseColumns({
                     <PrinterIcon />
                     Cetak
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem
+                    render={
+                      <Link route="admin.purchases.edit" routeParams={{ id: row.original.id }} />
+                    }
+                  >
                     <PencilIcon />
                     Ubah
                   </DropdownMenuItem>

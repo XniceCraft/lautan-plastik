@@ -3,10 +3,14 @@ import SaleNote from '#models/sale_note'
 import { NoteService } from '#services/note_service'
 import PlasticSeedTransformer from '#transformers/plastic_seed_transformer'
 import SaleNoteTransformer from '#transformers/sale_note_transformer'
-import { createSaleValidator, querySaleValidator } from '#validators/sale'
+import { upsertSaleValidator, querySaleValidator } from '#validators/sale'
 import db from '@adonisjs/lucid/services/db'
 
 import type { HttpContext } from '@adonisjs/core/http'
+import type { TransactionClientContract } from '@adonisjs/lucid/types/database'
+import type { Infer } from '@vinejs/vine/types'
+
+type SaleItemInput = Infer<typeof upsertSaleValidator>['items']
 
 export default class SalesController {
   async index({ inertia, request }: HttpContext) {
@@ -50,7 +54,7 @@ export default class SalesController {
   }
 
   async store({ request, response }: HttpContext) {
-    const { buyerName, transactionDate, items } = await request.validateUsing(createSaleValidator)
+    const { buyerName, transactionDate, items } = await request.validateUsing(upsertSaleValidator)
 
     await db.transaction(async (trx) => {
       const saleNote = await SaleNote.create(
@@ -99,6 +103,70 @@ export default class SalesController {
     })
 
     return response.redirect().toRoute('admin.sales.index')
+  }
+
+  async edit({ inertia, params }: HttpContext) {
+    const sale = await SaleNote.query().where('id', params.id).preload('items').firstOrFail()
+    const plasticSeeds = await PlasticSeed.query().orderBy('name', 'desc')
+
+    return inertia.render('admin/sale/edit/edit', {
+      sale: SaleNoteTransformer.transform(sale).useVariant('withItems'),
+      plasticSeeds: PlasticSeedTransformer.transform(plasticSeeds),
+    })
+  }
+
+  async update({ params, request, response }: HttpContext) {
+    const { buyerName, transactionDate, items } = await request.validateUsing(upsertSaleValidator)
+
+    await db.transaction(async (trx) => {
+      const saleNote = await SaleNote.query({ client: trx }).where('id', params.id).firstOrFail()
+
+      saleNote.merge({ buyerName, transactionDate })
+      await saleNote.save()
+
+      const saleItems = await this.buildSaleItems(items, trx)
+      await saleNote.related('items').query().delete()
+      await saleNote.related('items').createMany(saleItems)
+    })
+
+    return response.redirect().toRoute('admin.sales.index')
+  }
+
+  private async buildSaleItems(items: SaleItemInput, trx: TransactionClientContract) {
+    const newSeedCache = new Map<string, number>()
+    const saleItems = []
+
+    for (const { weightKg, pricePerKg, plasticSeed } of items) {
+      let plasticSeedId: number
+
+      if (plasticSeed.type === 'new') {
+        const seedName = plasticSeed.value.trim()
+        const cachedId = newSeedCache.get(seedName)
+
+        if (cachedId !== undefined) {
+          plasticSeedId = cachedId
+        } else {
+          const createdSeed = await PlasticSeed.firstOrCreate(
+            { name: seedName },
+            { name: seedName },
+            { client: trx }
+          )
+          newSeedCache.set(seedName, createdSeed.id)
+          plasticSeedId = createdSeed.id
+        }
+      } else {
+        plasticSeedId = plasticSeed.value
+      }
+
+      saleItems.push({
+        plasticSeedId,
+        weightKg,
+        pricePerKg: String(pricePerKg),
+        subtotal: String(weightKg * pricePerKg),
+      })
+    }
+
+    return saleItems
   }
 
   async destroy({ params, response }: HttpContext) {

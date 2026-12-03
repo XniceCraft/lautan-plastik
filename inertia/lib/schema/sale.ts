@@ -9,7 +9,7 @@ export const createSaleItemSchema = z.object({
   pricePerKg: z.coerce.number<number>().check(z.gt(0, 'Harga per kilogram harus valid')),
 })
 
-export const createSaleSchema = z.object({
+export const upsertSaleSchema = z.object({
   buyerName: z
     .string()
     .check(
@@ -20,5 +20,5 @@ export const createSaleSchema = z.object({
   items: z.array(createSaleItemSchema).check(z.minLength(1, 'Minimal harus ada 1 item')),
 })
 
-export type CreateSaleSchema = z.infer<typeof createSaleSchema>
+export type UpsertSaleSchema = z.infer<typeof upsertSaleSchema>
 export type CreateSaleItemSchema = z.infer<typeof createSaleItemSchema>

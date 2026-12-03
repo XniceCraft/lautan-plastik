@@ -4,7 +4,7 @@ import vine from '@vinejs/vine'
 
 const string = () => vine.string().trim().minLength(1).maxLength(255)
 
-export const createPurchaseValidator = vine.create({
+export const upsertPurchaseValidator = vine.create({
   sellerName: string(),
   transactionDate: vine.date(),
   items: vine

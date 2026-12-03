@@ -77,13 +77,39 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/purchases'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#validators/purchases').createPurchaseValidator)>>
+      body: ExtractBody<InferInput<(typeof import('#validators/purchases').upsertPurchaseValidator)>>
       paramsTuple: []
       params: {}
-      query: ExtractQuery<InferInput<(typeof import('#validators/purchases').createPurchaseValidator)>>
+      query: ExtractQuery<InferInput<(typeof import('#validators/purchases').upsertPurchaseValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['store']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.purchases.edit': {
+    methods: ["GET","HEAD"]
+    pattern: '/purchases/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['edit']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['edit']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['edit']>>>
+    }
+  }
+  'admin.purchases.update': {
+    methods: ["PUT"]
+    pattern: '/purchases/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/purchases').upsertPurchaseValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/purchases').upsertPurchaseValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.purchases.destroy': {
@@ -142,13 +168,39 @@ export interface Registry {
     methods: ["POST"]
     pattern: '/sales'
     types: {
-      body: ExtractBody<InferInput<(typeof import('#validators/sale').createSaleValidator)>>
+      body: ExtractBody<InferInput<(typeof import('#validators/sale').upsertSaleValidator)>>
       paramsTuple: []
       params: {}
-      query: ExtractQuery<InferInput<(typeof import('#validators/sale').createSaleValidator)>>
+      query: ExtractQuery<InferInput<(typeof import('#validators/sale').upsertSaleValidator)>>
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.sales.edit': {
+    methods: ["GET","HEAD"]
+    pattern: '/sales/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['edit']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['edit']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['edit']>>>
+    }
+  }
+  'admin.sales.update': {
+    methods: ["PUT"]
+    pattern: '/sales/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/sale').upsertSaleValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/sale').upsertSaleValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'admin.sales.destroy': {

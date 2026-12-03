@@ -77,7 +77,9 @@ export function useSaleColumns({
                     <PrinterIcon />
                     Cetak
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem
+                    render={<Link route="admin.sales.edit" routeParams={{ id: row.original.id }} />}
+                  >
                     <PencilIcon />
                     Ubah
                   </DropdownMenuItem>

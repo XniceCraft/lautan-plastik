@@ -1,6 +1,6 @@
 import { z } from 'zod/mini'
 
-export const createPurchaseSchema = z.object({
+export const upsertPurchaseSchema = z.object({
   sellerName: z
     .string()
     .check(
@@ -34,5 +34,5 @@ export const createPlasticItemSchema = z.object({
   value: z.coerce.number<number>().check(z.gt(0, 'Berat harus valid')),
 })
 
-export type CreatePurchaseSchema = z.infer<typeof createPurchaseSchema>
+export type UpsertPurchaseSchema = z.infer<typeof upsertPurchaseSchema>
 export type CreatePlasticItemSchema = z.infer<typeof createPlasticItemSchema>

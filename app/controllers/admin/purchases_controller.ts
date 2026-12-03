@@ -1,7 +1,8 @@
 import PurchaseNote from '#models/purchase_note'
 import { NoteService } from '#services/note_service'
 import PurchaseNoteTransformer from '#transformers/purchase_note_transformer'
-import { createPurchaseValidator, queryPurchaseValidator } from '#validators/purchases'
+import { upsertPurchaseValidator, queryPurchaseValidator } from '#validators/purchases'
+import db from '@adonisjs/lucid/services/db'
 
 import type { HttpContext } from '@adonisjs/core/http'
 
@@ -60,7 +61,7 @@ export default class PurchasesController {
 
   async store({ request, response }: HttpContext) {
     const { sellerName, transactionDate, items } =
-      await request.validateUsing(createPurchaseValidator)
+      await request.validateUsing(upsertPurchaseValidator)
 
     const purchaseNote = await PurchaseNote.create({
       noteNumber: NoteService.generateNote({ type: 'outcome' }),
@@ -76,6 +77,43 @@ export default class PurchasesController {
         subtotal: String(weightKgs.reduce((acc, item) => acc + item, 0) * pricePerKg),
       }))
     )
+
+    return response.redirect().toRoute('admin.purchases.index')
+  }
+
+  async edit({ inertia, params }: HttpContext) {
+    const purchase = await PurchaseNote.query()
+      .where('id', params.id)
+      .preload('items')
+      .firstOrFail()
+
+    return inertia.render('admin/purchase/edit/edit', {
+      purchase: PurchaseNoteTransformer.transform(purchase).useVariant('withItems'),
+    })
+  }
+
+  async update({ params, request, response }: HttpContext) {
+    const { sellerName, transactionDate, items } =
+      await request.validateUsing(upsertPurchaseValidator)
+
+    await db.transaction(async (trx) => {
+      const purchaseNote = await PurchaseNote.query({ client: trx })
+        .where('id', params.id)
+        .firstOrFail()
+
+      purchaseNote.merge({ sellerName, transactionDate })
+      await purchaseNote.save()
+
+      await purchaseNote.related('items').query().delete()
+      await purchaseNote.related('items').createMany(
+        items.map(({ plasticType, weightKgs, pricePerKg }) => ({
+          plasticType,
+          weightKgs,
+          pricePerKg: String(pricePerKg),
+          subtotal: String(weightKgs.reduce((acc, item) => acc + item, 0) * pricePerKg),
+        }))
+      )
+    })
 
     return response.redirect().toRoute('admin.purchases.index')
   }
