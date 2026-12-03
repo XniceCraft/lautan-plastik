@@ -20,6 +20,8 @@ export function formatCurrency(
 
   if (!formatter) {
     formatter = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
       ...options,
       style: 'currency',
       currency,

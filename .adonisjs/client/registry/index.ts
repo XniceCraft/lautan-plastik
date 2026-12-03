@@ -44,6 +44,18 @@ const routes = {
     tokens: [[0,"purchases"]],
     types: placeholder as Registry['admin.purchases.store']['types'],
   },
+  'admin.purchases.destroy': {
+    methods: ["DELETE"],
+    pattern: '/purchases/:id',
+    tokens: [[0,"purchases"],[1,"id"]],
+    types: placeholder as Registry['admin.purchases.destroy']['types'],
+  },
+  'admin.purchases.print': {
+    methods: ["GET","HEAD"],
+    pattern: '/purchases/print/:id',
+    tokens: [[0,"purchases"],[0,"print"],[1,"id"]],
+    types: placeholder as Registry['admin.purchases.print']['types'],
+  },
   'admin.sales.index': {
     methods: ["GET","HEAD"],
     pattern: '/sales',
@@ -61,6 +73,18 @@ const routes = {
     pattern: '/sales',
     tokens: [[0,"sales"]],
     types: placeholder as Registry['admin.sales.store']['types'],
+  },
+  'admin.sales.destroy': {
+    methods: ["DELETE"],
+    pattern: '/sales/:id',
+    tokens: [[0,"sales"],[1,"id"]],
+    types: placeholder as Registry['admin.sales.destroy']['types'],
+  },
+  'admin.sales.print': {
+    methods: ["GET","HEAD"],
+    pattern: '/sales/print/:id',
+    tokens: [[0,"sales"],[0,"print"],[1,"id"]],
+    types: placeholder as Registry['admin.sales.print']['types'],
   },
   'admin.plastic-seed.index': {
     methods: ["GET","HEAD"],

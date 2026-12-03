@@ -65,11 +65,11 @@ export function DeleteModal({ ref }: { ref: Ref<DeletePlasticSeedModalRef> }) {
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogFooter>
-          <ResponsiveDialogClose render={<Button variant="outline">Cancel</Button>} />
           <Button variant="destructive" onClick={onDelete} disabled={isDeleting}>
             {isDeleting && <SpinnerIcon className="size-4 animate-spin" />}
             Delete
           </Button>
+          <ResponsiveDialogClose render={<Button variant="outline">Cancel</Button>} />
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

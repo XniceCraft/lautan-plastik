@@ -22,9 +22,11 @@ declare module '@adonisjs/inertia/types' {
     'admin/purchase/create/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/_components/plastic-item.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
     'admin/purchase/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/index/index.tsx'))['default']>
+    'admin/purchase/print/print': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/print/print.tsx'))['default']>
     'admin/sale/create/_components/plastic-seed-field': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/_components/plastic-seed-field.tsx'))['default']>
     'admin/sale/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/sale/create/create.tsx'))['default']>
     'admin/sale/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/sale/index/index.tsx'))['default']>
+    'admin/sale/print/print': ExtractProps<(typeof import('../../inertia/pages/admin/sale/print/print.tsx'))['default']>
     'auth/_components/password-field': ExtractProps<(typeof import('../../inertia/pages/auth/_components/password-field.tsx'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.tsx'))['default']>
     'errors/not-found': ExtractProps<(typeof import('../../inertia/pages/errors/not-found.tsx'))['default']>

@@ -86,6 +86,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'admin.purchases.destroy': {
+    methods: ["DELETE"]
+    pattern: '/purchases/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['destroy']>>>
+    }
+  }
+  'admin.purchases.print': {
+    methods: ["GET","HEAD"]
+    pattern: '/purchases/print/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['print']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['print']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/purchases_controller').default['print']>>>
+    }
+  }
   'admin.sales.index': {
     methods: ["GET","HEAD"]
     pattern: '/sales'
@@ -123,6 +149,32 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.sales.destroy': {
+    methods: ["DELETE"]
+    pattern: '/sales/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['destroy']>>>
+    }
+  }
+  'admin.sales.print': {
+    methods: ["GET","HEAD"]
+    pattern: '/sales/print/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['print']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['print']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/sales_controller').default['print']>>>
     }
   }
   'admin.plastic-seed.index': {

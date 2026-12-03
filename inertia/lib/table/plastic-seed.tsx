@@ -55,6 +55,7 @@ export function usePlasticSeedColumns({
                     Ubah
                   </DropdownMenuItem>
                   <DropdownMenuItem
+                    variant="destructive"
                     onClick={() => deleteModalRef.current?.open({ plasticSeed: row.original })}
                   >
                     <TrashIcon />

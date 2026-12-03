@@ -1,4 +1,22 @@
+import { type RefObject, useMemo } from 'react'
+
+import { DeleteDialogRef } from '@/components/responsive-dialog/delete-dialog'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Link } from '@adonisjs/inertia/react'
 import { Data } from '@generated/data'
+import {
+  DotsThreeVerticalIcon,
+  TrashIcon,
+  PencilIcon,
+  PrinterIcon,
+} from '@phosphor-icons/react/ssr'
 import { createColumnHelper } from '@tanstack/react-table'
 import { format, parseISO } from 'date-fns'
 
@@ -8,27 +26,74 @@ import type { DataTableFeatures } from './data-table'
 
 const columnHelper = createColumnHelper<DataTableFeatures, Data.SaleNote.Variants['withItems']>()
 
-export const salesColumns = columnHelper.columns([
-  columnHelper.accessor('transactionDate', {
-    header: 'Waktu Transaksi',
-    cell: ({ row }) => format(parseISO(row.getValue('transactionDate')), 'yyyy-MM-dd'),
-  }),
-  columnHelper.accessor('noteNumber', {
-    header: 'Nomor Nota',
-  }),
-  columnHelper.accessor('buyerName', {
-    header: 'Nama Pembeli',
-  }),
-  columnHelper.accessor('total', {
-    header: 'Total Transaksi',
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue('total'))
+export function useSaleColumns({
+  deleteDialogRef,
+}: {
+  deleteDialogRef: RefObject<DeleteDialogRef | null>
+}) {
+  return useMemo(
+    () =>
+      columnHelper.columns([
+        columnHelper.accessor('transactionDate', {
+          header: 'Waktu Transaksi',
+          cell: ({ row }) => format(parseISO(row.getValue('transactionDate')), 'yyyy-MM-dd'),
+        }),
+        columnHelper.accessor('noteNumber', {
+          header: 'Nomor Nota',
+        }),
+        columnHelper.accessor('buyerName', {
+          header: 'Nama Pembeli',
+        }),
+        columnHelper.accessor('total', {
+          header: 'Total Transaksi',
+          cell: ({ row }) => {
+            const amount = parseFloat(row.getValue('total'))
 
-      return (
-        <div className="text-right font-medium">
-          {formatCurrency(amount, { currency: 'IDR', locale: 'id-ID' })}
-        </div>
-      )
-    },
-  }),
-])
+            return (
+              <div className="text-right font-medium">
+                {formatCurrency(amount, { currency: 'IDR', locale: 'id-ID' })}
+              </div>
+            )
+          },
+        }),
+        columnHelper.display({
+          id: 'actions',
+          header: 'Aksi',
+          size: 8,
+          maxSize: 8,
+          cell: ({ row }) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
+                <DotsThreeVerticalIcon />
+                Aksi
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem
+                    render={
+                      <Link route="admin.sales.print" routeParams={{ id: row.original.id }} />
+                    }
+                  >
+                    <PrinterIcon />
+                    Cetak
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <PencilIcon />
+                    Ubah
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => deleteDialogRef?.current?.open(row.original.id)}
+                    variant="destructive"
+                  >
+                    <TrashIcon />
+                    Hapus
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ),
+        }),
+      ]),
+    [deleteDialogRef]
+  )
+}

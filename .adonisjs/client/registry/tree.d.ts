@@ -13,11 +13,15 @@ export interface ApiDefinition {
       index: typeof routes['admin.purchases.index']
       create: typeof routes['admin.purchases.create']
       store: typeof routes['admin.purchases.store']
+      destroy: typeof routes['admin.purchases.destroy']
+      print: typeof routes['admin.purchases.print']
     }
     sales: {
       index: typeof routes['admin.sales.index']
       create: typeof routes['admin.sales.create']
       store: typeof routes['admin.sales.store']
+      destroy: typeof routes['admin.sales.destroy']
+      print: typeof routes['admin.sales.print']
     }
     plasticSeed: {
       index: typeof routes['admin.plastic-seed.index']

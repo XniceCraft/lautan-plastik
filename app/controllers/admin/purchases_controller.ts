@@ -79,4 +79,33 @@ export default class PurchasesController {
 
     return response.redirect().toRoute('admin.purchases.index')
   }
+
+  async destroy({ params, response }: HttpContext) {
+    const note = await PurchaseNote.findOrFail(params.id)
+    await note.delete()
+
+    return response.redirect().toRoute('admin.purchases.index')
+  }
+
+  async print({ params, inertia }: HttpContext) {
+    const note = await PurchaseNote.query()
+      .where('id', params.id)
+      .preload('items', (items) => items.orderBy('id'))
+      .firstOrFail()
+
+    return inertia.render('admin/purchase/print/print', {
+      note: {
+        noteNumber: note.noteNumber,
+        sellerName: note.sellerName,
+        transactionDate: note.transactionDate.toISODate()!,
+        items: note.items.map((item) => ({
+          id: item.id,
+          name: item.plasticType,
+          pricePerKg: Number(item.pricePerKg),
+          weightKgs: item.weightKgs,
+          subtotal: Number(item.subtotal),
+        })),
+      },
+    })
+  }
 }

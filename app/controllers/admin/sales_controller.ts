@@ -100,4 +100,33 @@ export default class SalesController {
 
     return response.redirect().toRoute('admin.sales.index')
   }
+
+  async destroy({ params, response }: HttpContext) {
+    const note = await SaleNote.findOrFail(params.id)
+    await note.delete()
+
+    return response.redirect().toRoute('admin.sales.index')
+  }
+
+  async print({ inertia, params }: HttpContext) {
+    const note = await SaleNote.query()
+      .where('id', params.id)
+      .preload('items', (items) => items.preload('plastic').orderBy('id'))
+      .firstOrFail()
+
+    return inertia.render('admin/sale/print/print', {
+      note: {
+        noteNumber: note.noteNumber,
+        buyerName: note.buyerName,
+        transactionDate: note.transactionDate.toISODate()!,
+        items: note.items.map((item) => ({
+          id: item.id,
+          name: item.plastic.name,
+          pricePerKg: Number(item.pricePerKg),
+          weightKg: Number(item.weightKg),
+          subtotal: Number(item.subtotal),
+        })),
+      },
+    })
+  }
 }
