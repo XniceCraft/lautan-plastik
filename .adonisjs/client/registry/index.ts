@@ -134,11 +134,11 @@ const routes = {
     tokens: [[0,"plastic-seeds"],[1,"id"]],
     types: placeholder as Registry['admin.plastic-seed.destroy']['types'],
   },
-  'session.destroy': {
+  'auth.logout': {
     methods: ["POST"],
     pattern: '/logout',
     tokens: [[0,"logout"]],
-    types: placeholder as Registry['session.destroy']['types'],
+    types: placeholder as Registry['auth.logout']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

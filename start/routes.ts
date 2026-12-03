@@ -63,6 +63,6 @@ router
       })
       .prefix('/plastic-seeds')
 
-    router.post('logout', [controllers.Session, 'destroy'])
+    router.post('logout', [controllers.Session, 'destroy']).as('auth.logout')
   })
   .use(middleware.auth())

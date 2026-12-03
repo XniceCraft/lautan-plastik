@@ -25,7 +25,7 @@ export type ScannedRoutes = {
     'admin.plastic-seed.store': { paramsTuple?: []; params?: {} }
     'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'session.destroy': { paramsTuple?: []; params?: {} }
+    'auth.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'auth.login': { paramsTuple?: []; params?: {} }
@@ -58,7 +58,7 @@ export type ScannedRoutes = {
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
     'admin.sales.store': { paramsTuple?: []; params?: {} }
     'admin.plastic-seed.store': { paramsTuple?: []; params?: {} }
-    'session.destroy': { paramsTuple?: []; params?: {} }
+    'auth.logout': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'admin.purchases.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

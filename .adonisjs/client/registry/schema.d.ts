@@ -281,7 +281,7 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/plastic_seeds_controller').default['destroy']>>>
     }
   }
-  'session.destroy': {
+  'auth.logout': {
     methods: ["POST"]
     pattern: '/logout'
     types: {

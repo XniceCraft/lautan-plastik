@@ -1,6 +1,7 @@
 import { ComponentProps } from 'react'
 
 import { NavigationGroup } from './navigation-group'
+import { NavigationUser } from './navigation-user'
 import {
   Sidebar,
   SidebarContent,
@@ -66,7 +67,9 @@ export function AdminSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         ))}
       </SidebarContent>
       <SidebarRail />
-      <SidebarFooter></SidebarFooter>
+      <SidebarFooter>
+        <NavigationUser />
+      </SidebarFooter>
     </Sidebar>
   )
 }

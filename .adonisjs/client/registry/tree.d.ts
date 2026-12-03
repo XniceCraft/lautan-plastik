@@ -6,6 +6,7 @@ export interface ApiDefinition {
     login: typeof routes['auth.login'] & {
       store: typeof routes['auth.login.store']
     }
+    logout: typeof routes['auth.logout']
   }
   admin: {
     dashboard: typeof routes['admin.dashboard']
@@ -33,8 +34,5 @@ export interface ApiDefinition {
       update: typeof routes['admin.plastic-seed.update']
       destroy: typeof routes['admin.plastic-seed.destroy']
     }
-  }
-  session: {
-    destroy: typeof routes['session.destroy']
   }
 }
