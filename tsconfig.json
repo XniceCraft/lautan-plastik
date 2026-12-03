@@ -5,9 +5,8 @@
     "jsx": "react",
     "outDir": "./build",
     "paths": {
-      "@/*": ["./inertia/*"],
-    },
+      "@/*": ["./inertia/*"]
+    }
   },
-  "exclude": ["./public/**"],
-  "references": [{ "path": "./tsconfig.inertia.json" }],
+  "references": [{ "path": "./tsconfig.inertia.json" }]
 }
