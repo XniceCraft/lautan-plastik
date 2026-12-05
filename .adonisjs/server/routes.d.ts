@@ -4,6 +4,12 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
+    'home': { paramsTuple?: []; params?: {} }
+    'public.sales.id': { paramsTuple?: []; params?: {} }
+    'public.sales.en': { paramsTuple?: []; params?: {} }
+    'public.suppliers.id': { paramsTuple?: []; params?: {} }
+    'public.suppliers.en': { paramsTuple?: []; params?: {} }
+    'public.inquiries.store': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'auth.login.store': { paramsTuple?: []; params?: {} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
@@ -28,6 +34,11 @@ export type ScannedRoutes = {
     'auth.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
+    'home': { paramsTuple?: []; params?: {} }
+    'public.sales.id': { paramsTuple?: []; params?: {} }
+    'public.sales.en': { paramsTuple?: []; params?: {} }
+    'public.suppliers.id': { paramsTuple?: []; params?: {} }
+    'public.suppliers.en': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
@@ -41,6 +52,11 @@ export type ScannedRoutes = {
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
+    'home': { paramsTuple?: []; params?: {} }
+    'public.sales.id': { paramsTuple?: []; params?: {} }
+    'public.sales.en': { paramsTuple?: []; params?: {} }
+    'public.suppliers.id': { paramsTuple?: []; params?: {} }
+    'public.suppliers.en': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'admin.dashboard': { paramsTuple?: []; params?: {} }
     'admin.purchases.index': { paramsTuple?: []; params?: {} }
@@ -54,6 +70,7 @@ export type ScannedRoutes = {
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
+    'public.inquiries.store': { paramsTuple: [ParamValue]; params: {'locale': ParamValue} }
     'auth.login.store': { paramsTuple?: []; params?: {} }
     'admin.purchases.store': { paramsTuple?: []; params?: {} }
     'admin.sales.store': { paramsTuple?: []; params?: {} }

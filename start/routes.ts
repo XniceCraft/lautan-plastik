@@ -11,6 +11,15 @@ import { controllers } from '#generated/controllers'
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 
+router.get('/', [controllers.Public, 'sales']).as('home')
+router.get('/id', [controllers.Public, 'sales']).as('public.sales.id')
+router.get('/en', [controllers.Public, 'sales']).as('public.sales.en')
+router.get('/id/pemasok', [controllers.Public, 'suppliers']).as('public.suppliers.id')
+router.get('/en/suppliers', [controllers.Public, 'suppliers']).as('public.suppliers.en')
+router
+  .post('/:locale/inquiries', [controllers.Public, 'submitInquiry'])
+  .as('public.inquiries.store')
+
 router
   .group(() => {
     router.get('login', [controllers.Session, 'create']).as('auth.login')
@@ -20,7 +29,7 @@ router
 
 router
   .group(() => {
-    router.get('/', [controllers.admin.Dashboard, 'index']).as('admin.dashboard')
+    router.get('/admin', [controllers.admin.Dashboard, 'index']).as('admin.dashboard')
 
     router
       .group(() => {

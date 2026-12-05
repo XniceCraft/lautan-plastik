@@ -8,6 +8,84 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
+  'home': {
+    methods: ["GET","HEAD"]
+    pattern: '/'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+    }
+  }
+  'public.sales.id': {
+    methods: ["GET","HEAD"]
+    pattern: '/id'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+    }
+  }
+  'public.sales.en': {
+    methods: ["GET","HEAD"]
+    pattern: '/en'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['sales']>>>
+    }
+  }
+  'public.suppliers.id': {
+    methods: ["GET","HEAD"]
+    pattern: '/id/pemasok'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+    }
+  }
+  'public.suppliers.en': {
+    methods: ["GET","HEAD"]
+    pattern: '/en/suppliers'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['suppliers']>>>
+    }
+  }
+  'public.inquiries.store': {
+    methods: ["POST"]
+    pattern: '/:locale/inquiries'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/inquiry').createInquiryValidator)>>
+      paramsTuple: [ParamValue]
+      params: { locale: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/inquiry').createInquiryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/public_controller').default['submitInquiry']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/public_controller').default['submitInquiry']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/public_controller').default['submitInquiry']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'auth.login': {
     methods: ["GET","HEAD"]
     pattern: '/login'
@@ -36,7 +114,7 @@ export interface Registry {
   }
   'admin.dashboard': {
     methods: ["GET","HEAD"]
-    pattern: '/'
+    pattern: '/admin'
     types: {
       body: {}
       paramsTuple: []

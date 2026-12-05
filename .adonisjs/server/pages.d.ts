@@ -37,6 +37,22 @@ declare module '@adonisjs/inertia/types' {
     'errors/server-error': ExtractProps<(typeof import('../../inertia/pages/errors/server-error.tsx'))['default']>
     'errors/unauthenticated': ExtractProps<(typeof import('../../inertia/pages/errors/unauthenticated.tsx'))['default']>
     'errors/unauthorized': ExtractProps<(typeof import('../../inertia/pages/errors/unauthorized.tsx'))['default']>
-    'home': ExtractProps<(typeof import('../../inertia/pages/home.tsx'))['default']>
+    'home/_components/about': ExtractProps<(typeof import('../../inertia/pages/home/_components/about.tsx'))['default']>
+    'home/_components/accepted-plastics': ExtractProps<(typeof import('../../inertia/pages/home/_components/accepted-plastics.tsx'))['default']>
+    'home/_components/catalog': ExtractProps<(typeof import('../../inertia/pages/home/_components/catalog.tsx'))['default']>
+    'home/_components/faq': ExtractProps<(typeof import('../../inertia/pages/home/_components/faq.tsx'))['default']>
+    'home/_components/hero': ExtractProps<(typeof import('../../inertia/pages/home/_components/hero.tsx'))['default']>
+    'home/_components/metrics': ExtractProps<(typeof import('../../inertia/pages/home/_components/metrics.tsx'))['default']>
+    'home/_components/process': ExtractProps<(typeof import('../../inertia/pages/home/_components/process.tsx'))['default']>
+    'home/_components/quote-field': ExtractProps<(typeof import('../../inertia/pages/home/_components/quote-field.tsx'))['default']>
+    'home/_components/quote-form': ExtractProps<(typeof import('../../inertia/pages/home/_components/quote-form.tsx'))['default']>
+    'home/_components/section': ExtractProps<(typeof import('../../inertia/pages/home/_components/section.tsx'))['default']>
+    'home/_components/steps': ExtractProps<(typeof import('../../inertia/pages/home/_components/steps.tsx'))['default']>
+    'home/_components/supplier-cta': ExtractProps<(typeof import('../../inertia/pages/home/_components/supplier-cta.tsx'))['default']>
+    'home/_components/supplier-hero': ExtractProps<(typeof import('../../inertia/pages/home/_components/supplier-hero.tsx'))['default']>
+    'home/_components/use-quote-form': ExtractProps<(typeof import('../../inertia/pages/home/_components/use-quote-form.ts'))['default']>
+    'home/_components/whatsapp-link': ExtractProps<(typeof import('../../inertia/pages/home/_components/whatsapp-link.tsx'))['default']>
+    'home/home': ExtractProps<(typeof import('../../inertia/pages/home/home.tsx'))['default']>
+    'home/suppliers': ExtractProps<(typeof import('../../inertia/pages/home/suppliers.tsx'))['default']>
   }
 }

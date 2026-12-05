@@ -8,6 +8,42 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
+  'home': {
+    methods: ["GET","HEAD"],
+    pattern: '/',
+    tokens: [[0,"/"]],
+    types: placeholder as Registry['home']['types'],
+  },
+  'public.sales.id': {
+    methods: ["GET","HEAD"],
+    pattern: '/id',
+    tokens: [[0,"id"]],
+    types: placeholder as Registry['public.sales.id']['types'],
+  },
+  'public.sales.en': {
+    methods: ["GET","HEAD"],
+    pattern: '/en',
+    tokens: [[0,"en"]],
+    types: placeholder as Registry['public.sales.en']['types'],
+  },
+  'public.suppliers.id': {
+    methods: ["GET","HEAD"],
+    pattern: '/id/pemasok',
+    tokens: [[0,"id"],[0,"pemasok"]],
+    types: placeholder as Registry['public.suppliers.id']['types'],
+  },
+  'public.suppliers.en': {
+    methods: ["GET","HEAD"],
+    pattern: '/en/suppliers',
+    tokens: [[0,"en"],[0,"suppliers"]],
+    types: placeholder as Registry['public.suppliers.en']['types'],
+  },
+  'public.inquiries.store': {
+    methods: ["POST"],
+    pattern: '/:locale/inquiries',
+    tokens: [[1,"locale"],[0,"inquiries"]],
+    types: placeholder as Registry['public.inquiries.store']['types'],
+  },
   'auth.login': {
     methods: ["GET","HEAD"],
     pattern: '/login',
@@ -22,8 +58,8 @@ const routes = {
   },
   'admin.dashboard': {
     methods: ["GET","HEAD"],
-    pattern: '/',
-    tokens: [[0,"/"]],
+    pattern: '/admin',
+    tokens: [[0,"admin"]],
     types: placeholder as Registry['admin.dashboard']['types'],
   },
   'admin.purchases.index': {

@@ -10,5 +10,6 @@ export const controllers = {
     Purchases: () => import('#controllers/admin/purchases_controller'),
     Sales: () => import('#controllers/admin/sales_controller'),
   },
+  Public: () => import('#controllers/public_controller'),
   Session: () => import('#controllers/session_controller'),
 }
