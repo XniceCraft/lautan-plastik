@@ -15,7 +15,7 @@ class ApiSerializer extends BaseSerializer<{
    * Wraps all serialized data under this key in the response object.
    * Example: { data: [...] } instead of returning raw arrays/objects
    */
-  wrap: 'data' = 'data'
+  wrap: 'data' = 'data' // eslint-disable-line
 
   /**
    * Validates and defines pagination metadata structure for paginated responses.
@@ -34,7 +34,7 @@ class ApiSerializer extends BaseSerializer<{
      * The type guard of `@adonisjs/http-transformers` does not list
      * `pageName`, which Lucid 22.5 added, so the value is cast.
      */
-    return metaData as SimplePaginatorMetaKeys
+    return metaData as unknown as SimplePaginatorMetaKeys
   }
 }
 
