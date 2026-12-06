@@ -1,6 +1,8 @@
-import { useCallback } from 'react'
+import { useCallback, type FormEvent } from 'react'
 
+import { Button } from '@/components/ui/button'
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { Input } from '@/components/ui/input'
 import {
   Pagination,
   PaginationContent,
@@ -19,7 +21,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { router } from '@inertiajs/react'
-import { ExclamationMarkIcon } from '@phosphor-icons/react/ssr'
+import { ExclamationMarkIcon, MagnifyingGlassIcon } from '@phosphor-icons/react/ssr'
 import {
   OnChangeFn,
   PaginationState,
@@ -36,12 +38,17 @@ interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
   pagination: PaginationMetadata
+  search?: {
+    value?: string
+    placeholder?: string
+  }
 }
 
 export function DataTable<TData extends RowData>({
   columns,
   data,
   pagination,
+  search,
 }: DataTableProps<TData>) {
   const onPaginationChange: OnChangeFn<PaginationState> = useCallback(
     (updater) => {
@@ -56,13 +63,41 @@ export function DataTable<TData extends RowData>({
       router.reload({
         method: 'get',
         data: {
+          ...(search?.value ? { q: search.value } : {}),
           page: next.pageIndex + 1,
           pageSize: pagination.perPage,
         },
         replace: true,
       })
     },
-    [pagination]
+    [pagination, search?.value]
+  )
+
+  const resetSearch = useCallback(() => {
+    router.get(
+      window.location.pathname,
+      { page: 1, pageSize: pagination.perPage },
+      { preserveState: true, replace: true }
+    )
+  }, [pagination.perPage])
+
+  const submitSearch = useCallback(
+    (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault()
+      const value = new FormData(event.currentTarget).get('q')
+      const query = typeof value === 'string' ? value.trim() : ''
+
+      router.get(
+        window.location.pathname,
+        {
+          ...(query ? { q: query } : {}),
+          page: 1,
+          pageSize: pagination.perPage,
+        },
+        { preserveState: true, replace: true }
+      )
+    },
+    [pagination.perPage]
   )
 
   const table = useTable({
@@ -80,15 +115,45 @@ export function DataTable<TData extends RowData>({
     onPaginationChange,
   })
 
+  const from = pagination.total === 0 ? 0 : (pagination.currentPage - 1) * pagination.perPage + 1
+  const to = Math.min(pagination.currentPage * pagination.perPage, pagination.total)
+
   return (
-    <div className="overflow-hidden rounded-md border">
-      <Table className="bg-white">
-        <TableHeader>
+    <div className="bg-card overflow-hidden rounded-xl border shadow-xs">
+      {search ? (
+        <div className="bg-muted/30 flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <form onSubmit={submitSearch} className="relative w-full sm:max-w-sm">
+            <MagnifyingGlassIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+            <Input
+              key={search.value}
+              name="q"
+              defaultValue={search.value ?? ''}
+              placeholder={search.placeholder ?? 'Cari data...'}
+              className="bg-background h-9 pl-9"
+            />
+          </form>
+          <div className="flex items-center gap-2">
+            <p className="text-muted-foreground text-xs">{pagination.total} data ditemukan</p>
+            {search.value ? (
+              <Button type="button" variant="ghost" size="xs" onClick={resetSearch}>
+                Reset
+              </Button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      <Table>
+        <TableHeader className="bg-muted/50">
           {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
+            <TableRow key={headerGroup.id} className="hover:bg-transparent">
               {headerGroup.headers.map((header) => {
                 return (
-                  <TableHead key={header.id} style={{ width: `${header.getSize()}rem` }}>
+                  <TableHead
+                    key={header.id}
+                    style={{ width: `${header.getSize()}rem` }}
+                    className="text-muted-foreground h-11 text-xs font-semibold tracking-wide uppercase"
+                  >
                     {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                   </TableHead>
                 )
@@ -101,15 +166,15 @@ export function DataTable<TData extends RowData>({
             table.getRowModel().rows.map((row) => (
               <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
+                  <TableCell key={cell.id} className="px-2 py-3">
                     <table.FlexRender cell={cell} />
                   </TableCell>
                 ))}
               </TableRow>
             ))
           ) : (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-24 text-center">
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={columns.length} className="h-40 text-center">
                 <Empty>
                   <EmptyHeader>
                     <EmptyMedia variant="icon">
@@ -123,10 +188,13 @@ export function DataTable<TData extends RowData>({
           )}
         </TableBody>
       </Table>
-      <div className="flex items-center justify-end px-3 py-4">
+
+      <div className="bg-muted/20 flex flex-col gap-3 border-t px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-muted-foreground text-xs">
+          Menampilkan {from}–{to} dari {pagination.total} data
+        </p>
         <Pagination className="mx-0 w-auto justify-end">
           <PaginationContent>
-            {/* Previous */}
             <PaginationItem>
               <PaginationPrevious
                 onClick={(e) => {
@@ -138,7 +206,6 @@ export function DataTable<TData extends RowData>({
               />
             </PaginationItem>
 
-            {/* Page numbers with ellipsis */}
             {buildPageItems(pagination.currentPage, pagination.lastPage).map((item, i) =>
               item === 'ellipsis' ? (
                 <PaginationItem key={`ellipsis-${i}`}>
@@ -159,7 +226,6 @@ export function DataTable<TData extends RowData>({
               )
             )}
 
-            {/* Next */}
             <PaginationItem>
               <PaginationNext
                 onClick={(e) => {
@@ -185,6 +251,7 @@ function buildPageItems(current: number, total: number): (number | 'ellipsis')[]
 
   const delta = 1 // pages around current
   const range: (number | 'ellipsis')[] = []
+
   const left = Math.max(2, current - delta)
   const right = Math.min(total - 1, current + delta)
 

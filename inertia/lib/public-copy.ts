@@ -31,6 +31,7 @@ export type PublicProduct = {
     labelEn: string
     value: string
   }>
+  imagePath: string | null
 }
 
 export function localize<T>(locale: PublicLocale, id: T, en: T): T {
@@ -44,6 +45,7 @@ export type AcceptedPlasticItem = {
   nameEn: string
   conditionId: string
   conditionEn: string
+  imagePath: string | null
 }
 
 export const PUBLIC_COPY = {

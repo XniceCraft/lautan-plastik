@@ -7,6 +7,33 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AcceptedPlasticSchema extends BaseModel {
+  static $columns = ['conditionEn', 'conditionId', 'createdAt', 'id', 'imagePath', 'isPublished', 'nameEn', 'nameId', 'plasticType', 'sortOrder', 'updatedAt'] as const
+  $columns = AcceptedPlasticSchema.$columns
+  @column()
+  declare conditionEn: string
+  @column()
+  declare conditionId: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imagePath: string | null
+  @column()
+  declare isPublished: boolean
+  @column()
+  declare nameEn: string
+  @column()
+  declare nameId: string
+  @column()
+  declare plasticType: string
+  @column()
+  declare sortOrder: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class PlasticSeedSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
   $columns = PlasticSeedSchema.$columns
@@ -20,17 +47,51 @@ export class PlasticSeedSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class ProductSchema extends BaseModel {
+  static $columns = ['applicationEn', 'applicationId', 'bagWeightKg', 'colorEn', 'colorId', 'createdAt', 'descriptionEn', 'descriptionId', 'grade', 'id', 'imagePath', 'isPublished', 'nameEn', 'nameId', 'plasticType', 'slug', 'sortOrder', 'specs', 'updatedAt'] as const
+  $columns = ProductSchema.$columns
+  @column()
+  declare applicationEn: string
+  @column()
+  declare applicationId: string
+  @column()
+  declare bagWeightKg: string
+  @column()
+  declare colorEn: string
+  @column()
+  declare colorId: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare descriptionEn: string
+  @column()
+  declare descriptionId: string
+  @column()
+  declare grade: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare imagePath: string | null
+  @column()
+  declare isPublished: boolean
+  @column()
+  declare nameEn: string
+  @column()
+  declare nameId: string
+  @column()
+  declare plasticType: string
+  @column()
+  declare slug: string
+  @column()
+  declare sortOrder: number
+  @column()
+  declare specs: any
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class PurchaseNoteItemSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'id',
-    'plasticType',
-    'pricePerKg',
-    'purchaseNoteId',
-    'subtotal',
-    'updatedAt',
-    'weightKgs',
-  ] as const
+  static $columns = ['createdAt', 'id', 'plasticType', 'pricePerKg', 'purchaseNoteId', 'subtotal', 'updatedAt', 'weightKgs'] as const
   $columns = PurchaseNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -51,14 +112,7 @@ export class PurchaseNoteItemSchema extends BaseModel {
 }
 
 export class PurchaseNoteSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'id',
-    'noteNumber',
-    'sellerName',
-    'transactionDate',
-    'updatedAt',
-  ] as const
+  static $columns = ['createdAt', 'id', 'noteNumber', 'sellerName', 'transactionDate', 'updatedAt'] as const
   $columns = PurchaseNoteSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -92,16 +146,7 @@ export class RememberMeTokenSchema extends BaseModel {
 }
 
 export class SaleNoteItemSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'id',
-    'plasticSeedId',
-    'pricePerKg',
-    'saleNoteId',
-    'subtotal',
-    'updatedAt',
-    'weightKg',
-  ] as const
+  static $columns = ['createdAt', 'id', 'plasticSeedId', 'pricePerKg', 'saleNoteId', 'subtotal', 'updatedAt', 'weightKg'] as const
   $columns = SaleNoteItemSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -122,14 +167,7 @@ export class SaleNoteItemSchema extends BaseModel {
 }
 
 export class SaleNoteSchema extends BaseModel {
-  static $columns = [
-    'buyerName',
-    'createdAt',
-    'id',
-    'noteNumber',
-    'transactionDate',
-    'updatedAt',
-  ] as const
+  static $columns = ['buyerName', 'createdAt', 'id', 'noteNumber', 'transactionDate', 'updatedAt'] as const
   $columns = SaleNoteSchema.$columns
   @column()
   declare buyerName: string
@@ -143,6 +181,43 @@ export class SaleNoteSchema extends BaseModel {
   declare transactionDate: DateTime
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class SiteSettingSchema extends BaseModel {
+  static $columns = ['addressEn', 'addressId', 'bagWeight', 'capacityPerMonthEn', 'capacityPerMonthId', 'companyName', 'createdAt', 'email', 'id', 'legalNumber', 'minimumOrderEn', 'minimumOrderId', 'shippingAreaEn', 'shippingAreaId', 'updatedAt', 'whatsappNumber'] as const
+  $columns = SiteSettingSchema.$columns
+  @column()
+  declare addressEn: string
+  @column()
+  declare addressId: string
+  @column()
+  declare bagWeight: string
+  @column()
+  declare capacityPerMonthEn: string
+  @column()
+  declare capacityPerMonthId: string
+  @column()
+  declare companyName: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare email: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare legalNumber: string
+  @column()
+  declare minimumOrderEn: string
+  @column()
+  declare minimumOrderId: string
+  @column()
+  declare shippingAreaEn: string
+  @column()
+  declare shippingAreaId: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare whatsappNumber: string
 }
 
 export class UserSchema extends BaseModel {

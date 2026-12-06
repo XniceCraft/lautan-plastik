@@ -72,6 +72,39 @@ router
       })
       .prefix('/plastic-seeds')
 
+    router
+      .group(() => {
+        router.get('/', [controllers.admin.Products, 'index']).as('admin.products.index')
+        router.post('/', [controllers.admin.Products, 'store']).as('admin.products.store')
+        router.put('/:id', [controllers.admin.Products, 'update']).as('admin.products.update')
+        router.delete('/:id', [controllers.admin.Products, 'destroy']).as('admin.products.destroy')
+      })
+      .prefix('/products')
+
+    router
+      .group(() => {
+        router
+          .get('/', [controllers.admin.AcceptedPlastics, 'index'])
+          .as('admin.accepted-plastics.index')
+        router
+          .post('/', [controllers.admin.AcceptedPlastics, 'store'])
+          .as('admin.accepted-plastics.store')
+        router
+          .put('/:id', [controllers.admin.AcceptedPlastics, 'update'])
+          .as('admin.accepted-plastics.update')
+        router
+          .delete('/:id', [controllers.admin.AcceptedPlastics, 'destroy'])
+          .as('admin.accepted-plastics.destroy')
+      })
+      .prefix('/accepted-plastics')
+
+    router
+      .group(() => {
+        router.get('/', [controllers.admin.SiteSettings, 'index']).as('admin.site-settings.index')
+        router.put('/', [controllers.admin.SiteSettings, 'update']).as('admin.site-settings.update')
+      })
+      .prefix('/site-settings')
+
     router.post('logout', [controllers.Session, 'destroy']).as('auth.logout')
   })
   .use(middleware.auth())

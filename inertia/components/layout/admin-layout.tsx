@@ -28,10 +28,10 @@ export function AdminLayout({
   return (
     <SidebarProvider>
       <AdminSidebar />
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4">
+      <SidebarInset className="bg-background">
+        <header className="bg-background/80 sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-2">
-            <SidebarTrigger />
+            <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="h-4" />
             {breadcrumbs ? (
               <Breadcrumb>
@@ -59,9 +59,17 @@ export function AdminLayout({
               </Breadcrumb>
             ) : null}
           </div>
+          <InertiaLink
+            href="/"
+            className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
+          >
+            Lihat situs
+          </InertiaLink>
         </header>
 
-        <main className="flex flex-1 flex-col gap-6 p-4 md:p-6">{children}</main>
+        <main className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+          <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">{children}</div>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   )

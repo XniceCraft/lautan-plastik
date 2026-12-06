@@ -32,7 +32,7 @@ export default function SaleEdit({
       transactionDate: new Date(sale.transactionDate),
       items:
         sale.items?.map((item) => ({
-          plasticType: { type: 'existing', value: item.plasticSeedId },
+          plasticSeed: { type: 'existing', value: item.plasticSeedId },
           pricePerKg: Number(item.pricePerKg),
           weightKg: item.weightKg,
         })) ?? [],

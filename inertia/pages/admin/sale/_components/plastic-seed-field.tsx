@@ -10,7 +10,7 @@ import {
   CommandList,
 } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CaretUpDownIcon, CheckIcon, PlusIcon } from '@phosphor-icons/react/ssr'
+import { CaretUpDownIcon, PlusIcon } from '@phosphor-icons/react/ssr'
 
 import { cn } from '@/lib/utils'
 
@@ -24,16 +24,9 @@ interface PlasticSeedComboboxProps {
   value: PlasticSeedValue
   onChange: (value: PlasticSeedValue) => void
   options: Data.PlasticSeed[]
-  invalid?: boolean
 }
 
-export function PlasticSeedCombobox({
-  id,
-  value,
-  onChange,
-  options,
-  invalid,
-}: PlasticSeedComboboxProps) {
+export function PlasticSeedCombobox({ id, value, onChange, options }: PlasticSeedComboboxProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
 
@@ -61,9 +54,6 @@ export function PlasticSeedCombobox({
             type="button"
             id={id}
             variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            aria-invalid={invalid}
             className="w-full justify-between font-normal"
           >
             <span className={cn('truncate', !selectedLabel && 'text-muted-foreground')}>
@@ -86,22 +76,18 @@ export function PlasticSeedCombobox({
           <CommandList>
             <CommandEmpty>Tidak ada jenis plastik.</CommandEmpty>
             <CommandGroup>
-              {options.map((option) => {
-                const selected = value.type === 'existing' && value.value === option.id
-                return (
-                  <CommandItem
-                    key={option.id}
-                    value={option.name}
-                    onSelect={() => select({ type: 'existing', value: option.id })}
-                  >
-                    {option.name}
-                    <CheckIcon className={cn('ml-auto', selected ? 'opacity-100' : 'opacity-0')} />
-                  </CommandItem>
-                )
-              })}
+              {options.map((option) => (
+                <CommandItem
+                  key={option.id}
+                  value={option.name}
+                  data-checked={value.type === 'existing' && value.value === option.id}
+                  onSelect={() => select({ type: 'existing', value: option.id })}
+                >
+                  {option.name}
+                </CommandItem>
+              ))}
               {trimmed && !hasExactMatch && (
                 <CommandItem
-                  forceMount
                   value={`__new__${trimmed}`}
                   onSelect={() => select({ type: 'new', value: trimmed })}
                 >

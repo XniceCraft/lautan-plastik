@@ -21,9 +21,18 @@ export function AcceptedPlastics({
       <div className="divide-hairline border-hairline divide-y border-y">
         {items.map((item) => (
           <article key={item.id} className="js-reveal grid gap-3 py-8 md:grid-cols-12 md:gap-8">
-            <p className="font-heading text-brand text-4xl font-bold tracking-tight md:col-span-3 md:text-5xl">
-              {item.plasticType}
-            </p>
+            <div className="md:col-span-3">
+              <p className="font-heading text-brand text-4xl font-bold tracking-tight md:text-5xl">
+                {item.plasticType}
+              </p>
+              {item.imagePath ? (
+                <img
+                  src={`/uploads/${item.imagePath}`}
+                  alt={localize(locale, item.nameId, item.nameEn)}
+                  className="mt-4 aspect-4/3 w-full rounded-xl object-cover"
+                />
+              ) : null}
+            </div>
             <h3 className="font-heading text-ink text-xl font-bold md:col-span-4">
               {localize(locale, item.nameId, item.nameEn)}
             </h3>

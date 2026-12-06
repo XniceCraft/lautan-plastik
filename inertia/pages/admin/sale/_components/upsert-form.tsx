@@ -148,7 +148,6 @@ export function UpsertForm({
                         value={controllerField.value}
                         onChange={controllerField.onChange}
                         options={plasticSeeds}
-                        invalid={!!fieldState.invalid}
                       />
                     </Field>
                   )}

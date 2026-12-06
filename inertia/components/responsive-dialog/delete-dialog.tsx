@@ -43,7 +43,7 @@ export function DeleteDialog({ ref, title, onDelete }: DeleteDialogProps) {
     if (identifier) onDelete(identifier)
     setIsDeleting(false)
     setOpen(false)
-    setIdentifier(false)
+    setIdentifier(null)
   }, [setIsDeleting, onDelete, identifier])
 
   return (

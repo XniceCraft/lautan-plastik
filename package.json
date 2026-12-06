@@ -69,6 +69,7 @@
     "@adonisjs/auth": "^10.1.0",
     "@adonisjs/core": "^7.7.2",
     "@adonisjs/cors": "^3.0.0",
+    "@adonisjs/drive": "^4.0.0",
     "@adonisjs/inertia": "^5.0.1",
     "@adonisjs/lucid": "^22.5.1",
     "@adonisjs/session": "^8.1.0",

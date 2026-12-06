@@ -12,6 +12,9 @@ type ExtractProps<T> =
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
+    'admin/accepted-plastics/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/_components/delete-modal.tsx'))['default']>
+    'admin/accepted-plastics/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/_components/upsert-modal.tsx'))['default']>
+    'admin/accepted-plastics/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/index.tsx'))['default']>
     'admin/dashboard/_components/latest-transaction-table': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/latest-transaction-table.tsx'))['default']>
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
     'admin/dashboard/_components/transaction-chart': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/transaction-chart.tsx'))['default']>
@@ -19,6 +22,9 @@ declare module '@adonisjs/inertia/types' {
     'admin/plastic-seed/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/delete-modal.tsx'))['default']>
     'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
     'admin/plastic-seed/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/index.tsx'))['default']>
+    'admin/products/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/_components/delete-modal.tsx'))['default']>
+    'admin/products/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/_components/upsert-modal.tsx'))['default']>
+    'admin/products/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/index.tsx'))['default']>
     'admin/purchase/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/_components/plastic-item.tsx'))['default']>
     'admin/purchase/_components/upsert-form': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/_components/upsert-form.tsx'))['default']>
     'admin/purchase/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/create/create.tsx'))['default']>
@@ -31,6 +37,7 @@ declare module '@adonisjs/inertia/types' {
     'admin/sale/edit/edit': ExtractProps<(typeof import('../../inertia/pages/admin/sale/edit/edit.tsx'))['default']>
     'admin/sale/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/sale/index/index.tsx'))['default']>
     'admin/sale/print/print': ExtractProps<(typeof import('../../inertia/pages/admin/sale/print/print.tsx'))['default']>
+    'admin/site-settings/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/site-settings/index/index.tsx'))['default']>
     'auth/_components/password-field': ExtractProps<(typeof import('../../inertia/pages/auth/_components/password-field.tsx'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.tsx'))['default']>
     'errors/not-found': ExtractProps<(typeof import('../../inertia/pages/errors/not-found.tsx'))['default']>

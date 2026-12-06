@@ -1,6 +1,6 @@
 import { BaseTransformer } from '@adonisjs/core/transformers'
 
-import PurchaseNoteItemTransformer from './purchase_note_item_transformer.ts'
+import PurchaseNoteItemTransformer from './purchase_note_item_transformer.js'
 
 import type PurchaseNote from '#models/purchase_note'
 

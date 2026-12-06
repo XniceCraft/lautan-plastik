@@ -16,7 +16,7 @@ import { Control, Controller, useFieldArray, useForm } from 'react-hook-form'
 import {
   createPlasticItemSchema,
   CreatePlasticItemSchema,
-  CreatePurchaseSchema,
+  UpsertPurchaseSchema,
 } from '@/lib/schema/purchase'
 
 function NewItemField({ onSubmit }: { onSubmit: (data: CreatePlasticItemSchema) => void }) {
@@ -74,7 +74,7 @@ export function PlasticItem({
   control,
 }: {
   index: number
-  control: Control<CreatePurchaseSchema>
+  control: Control<UpsertPurchaseSchema>
 }) {
   const { fields, append, remove } = useFieldArray({
     control,

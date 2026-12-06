@@ -8,6 +8,12 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
+  'drive.uploads.serve': {
+    methods: ["GET","HEAD"],
+    pattern: '/uploads/*',
+    tokens: [[0,"uploads"],[2,"*"]],
+    types: placeholder as Registry['drive.uploads.serve']['types'],
+  },
   'home': {
     methods: ["GET","HEAD"],
     pattern: '/',
@@ -169,6 +175,66 @@ const routes = {
     pattern: '/plastic-seeds/:id',
     tokens: [[0,"plastic-seeds"],[1,"id"]],
     types: placeholder as Registry['admin.plastic-seed.destroy']['types'],
+  },
+  'admin.products.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/products',
+    tokens: [[0,"products"]],
+    types: placeholder as Registry['admin.products.index']['types'],
+  },
+  'admin.products.store': {
+    methods: ["POST"],
+    pattern: '/products',
+    tokens: [[0,"products"]],
+    types: placeholder as Registry['admin.products.store']['types'],
+  },
+  'admin.products.update': {
+    methods: ["PUT"],
+    pattern: '/products/:id',
+    tokens: [[0,"products"],[1,"id"]],
+    types: placeholder as Registry['admin.products.update']['types'],
+  },
+  'admin.products.destroy': {
+    methods: ["DELETE"],
+    pattern: '/products/:id',
+    tokens: [[0,"products"],[1,"id"]],
+    types: placeholder as Registry['admin.products.destroy']['types'],
+  },
+  'admin.accepted-plastics.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/accepted-plastics',
+    tokens: [[0,"accepted-plastics"]],
+    types: placeholder as Registry['admin.accepted-plastics.index']['types'],
+  },
+  'admin.accepted-plastics.store': {
+    methods: ["POST"],
+    pattern: '/accepted-plastics',
+    tokens: [[0,"accepted-plastics"]],
+    types: placeholder as Registry['admin.accepted-plastics.store']['types'],
+  },
+  'admin.accepted-plastics.update': {
+    methods: ["PUT"],
+    pattern: '/accepted-plastics/:id',
+    tokens: [[0,"accepted-plastics"],[1,"id"]],
+    types: placeholder as Registry['admin.accepted-plastics.update']['types'],
+  },
+  'admin.accepted-plastics.destroy': {
+    methods: ["DELETE"],
+    pattern: '/accepted-plastics/:id',
+    tokens: [[0,"accepted-plastics"],[1,"id"]],
+    types: placeholder as Registry['admin.accepted-plastics.destroy']['types'],
+  },
+  'admin.site-settings.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/site-settings',
+    tokens: [[0,"site-settings"]],
+    types: placeholder as Registry['admin.site-settings.index']['types'],
+  },
+  'admin.site-settings.update': {
+    methods: ["PUT"],
+    pattern: '/site-settings',
+    tokens: [[0,"site-settings"]],
+    types: placeholder as Registry['admin.site-settings.update']['types'],
   },
   'auth.logout': {
     methods: ["POST"],

@@ -6,16 +6,23 @@
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
+import type AcceptedPlasticTransformer from '#transformers/accepted_plastic_transformer'
 import type LatestTransactionTransformer from '#transformers/latest_transaction_transformer'
 import type PlasticSeedTransformer from '#transformers/plastic_seed_transformer'
+import type ProductTransformer from '#transformers/product_transformer'
 import type PurchaseNoteItemTransformer from '#transformers/purchase_note_item_transformer'
 import type PurchaseNoteTransformer from '#transformers/purchase_note_transformer'
 import type SaleNoteItemTransformer from '#transformers/sale_note_item_transformer'
 import type SaleNoteTransformer from '#transformers/sale_note_transformer'
+import type SiteSettingTransformer from '#transformers/site_setting_transformer'
 import type UserTransformer from '#transformers/user_transformer'
 import type InertiaMiddleware from '#middleware/inertia_middleware'
 
 export namespace Data {
+  export type AcceptedPlastic = InferData<AcceptedPlasticTransformer>
+  export namespace AcceptedPlastic {
+    export type Variants = InferVariants<AcceptedPlasticTransformer>
+  }
   export type LatestTransaction = InferData<LatestTransactionTransformer>
   export namespace LatestTransaction {
     export type Variants = InferVariants<LatestTransactionTransformer>
@@ -23,6 +30,10 @@ export namespace Data {
   export type PlasticSeed = InferData<PlasticSeedTransformer>
   export namespace PlasticSeed {
     export type Variants = InferVariants<PlasticSeedTransformer>
+  }
+  export type Product = InferData<ProductTransformer>
+  export namespace Product {
+    export type Variants = InferVariants<ProductTransformer>
   }
   export type PurchaseNoteItem = InferData<PurchaseNoteItemTransformer>
   export namespace PurchaseNoteItem {
@@ -39,6 +50,10 @@ export namespace Data {
   export type SaleNote = InferData<SaleNoteTransformer>
   export namespace SaleNote {
     export type Variants = InferVariants<SaleNoteTransformer>
+  }
+  export type SiteSetting = InferData<SiteSettingTransformer>
+  export namespace SiteSetting {
+    export type Variants = InferVariants<SiteSettingTransformer>
   }
   export type User = InferData<UserTransformer>
   export namespace User {

@@ -2,6 +2,11 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
+  drive: {
+    uploads: {
+      serve: typeof routes['drive.uploads.serve']
+    }
+  }
   home: typeof routes['home']
   public: {
     sales: {
@@ -47,6 +52,22 @@ export interface ApiDefinition {
       store: typeof routes['admin.plastic-seed.store']
       update: typeof routes['admin.plastic-seed.update']
       destroy: typeof routes['admin.plastic-seed.destroy']
+    }
+    products: {
+      index: typeof routes['admin.products.index']
+      store: typeof routes['admin.products.store']
+      update: typeof routes['admin.products.update']
+      destroy: typeof routes['admin.products.destroy']
+    }
+    acceptedPlastics: {
+      index: typeof routes['admin.accepted-plastics.index']
+      store: typeof routes['admin.accepted-plastics.store']
+      update: typeof routes['admin.accepted-plastics.update']
+      destroy: typeof routes['admin.accepted-plastics.destroy']
+    }
+    siteSettings: {
+      index: typeof routes['admin.site-settings.index']
+      update: typeof routes['admin.site-settings.update']
     }
   }
 }

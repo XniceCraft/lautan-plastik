@@ -23,7 +23,10 @@ export function Catalog({
               key={product.slug}
               className="js-reveal border-hairline bg-surface flex flex-col overflow-hidden rounded-2xl border"
             >
-              <img src="/images/plastic-pellets.webp" alt="Plastic Pellets" />
+              <img
+                src={product.imagePath ? `/uploads/${product.imagePath}` : '/images/plastic-pellets.webp'}
+                alt={localize(locale, product.nameId, product.nameEn)}
+              />
 
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-ink-muted text-sm font-medium">{product.grade}</p>
