@@ -40,7 +40,7 @@ export default class AcceptedPlasticsController {
     let imagePath: string | null = null
     if (image) {
       imagePath = `accepted-plastics/${randomUUID()}.${image.extname}`
-      await drive.use('uploads').put(imagePath, image.tmpPath!)
+      await drive.use().put(imagePath, image.tmpPath!)
     }
 
     await AcceptedPlastic.create({
@@ -61,7 +61,7 @@ export default class AcceptedPlasticsController {
     let imagePath = previousImagePath
     if (image) {
       imagePath = `accepted-plastics/${randomUUID()}.${image.extname}`
-      await drive.use('uploads').put(imagePath, image.tmpPath!)
+      await drive.use().put(imagePath, image.tmpPath!)
     }
 
     plastic.merge({
@@ -73,7 +73,7 @@ export default class AcceptedPlasticsController {
     await plastic.save()
 
     if (image && previousImagePath) {
-      await drive.use('uploads').delete(previousImagePath)
+      await drive.use().delete(previousImagePath)
     }
 
     return response.redirect().toRoute('admin.accepted-plastics.index')
@@ -82,7 +82,7 @@ export default class AcceptedPlasticsController {
   async destroy({ params, response }: HttpContext) {
     const plastic = await AcceptedPlastic.findOrFail(params.id)
     if (plastic.imagePath) {
-      await drive.use('uploads').delete(plastic.imagePath)
+      await drive.use().delete(plastic.imagePath)
     }
     await plastic.delete()
 

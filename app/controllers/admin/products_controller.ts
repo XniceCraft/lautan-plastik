@@ -43,7 +43,7 @@ export default class ProductsController {
     let imagePath: string | null = null
     if (image) {
       imagePath = `products/${randomUUID()}.${image.extname}`
-      await drive.use('uploads').put(imagePath, image.tmpPath!)
+      await drive.use().put(imagePath, image.tmpPath!)
     }
 
     await Product.create({
@@ -74,7 +74,7 @@ export default class ProductsController {
     let imagePath = previousImagePath
     if (image) {
       imagePath = `products/${randomUUID()}.${image.extname}`
-      await drive.use('uploads').put(imagePath, image.tmpPath!)
+      await drive.use().put(imagePath, image.tmpPath!)
     }
 
     product.merge({
@@ -87,7 +87,7 @@ export default class ProductsController {
     await product.save()
 
     if (image && previousImagePath) {
-      await drive.use('uploads').delete(previousImagePath)
+      await drive.use().delete(previousImagePath)
     }
 
     return response.redirect().toRoute('admin.products.index')
@@ -96,7 +96,7 @@ export default class ProductsController {
   async destroy({ params, response }: HttpContext) {
     const product = await Product.findOrFail(params.id)
     if (product.imagePath) {
-      await drive.use('uploads').delete(product.imagePath)
+      await drive.use().delete(product.imagePath)
     }
     await product.delete()
 

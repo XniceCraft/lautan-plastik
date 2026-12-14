@@ -4,7 +4,7 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
-    'drive.uploads.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
+    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'public.sales.id': { paramsTuple?: []; params?: {} }
     'public.sales.en': { paramsTuple?: []; params?: {} }
@@ -49,7 +49,7 @@ export type ScannedRoutes = {
     'auth.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
-    'drive.uploads.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
+    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'public.sales.id': { paramsTuple?: []; params?: {} }
     'public.sales.en': { paramsTuple?: []; params?: {} }
@@ -72,7 +72,7 @@ export type ScannedRoutes = {
     'admin.site-settings.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
-    'drive.uploads.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
+    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'public.sales.id': { paramsTuple?: []; params?: {} }
     'public.sales.en': { paramsTuple?: []; params?: {} }

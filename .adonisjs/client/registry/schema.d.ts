@@ -8,7 +8,7 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
-  'drive.uploads.serve': {
+  'drive.fs.serve': {
     methods: ["GET","HEAD"]
     pattern: '/uploads/*'
     types: {

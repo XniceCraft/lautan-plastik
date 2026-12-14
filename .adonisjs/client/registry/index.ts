@@ -8,11 +8,11 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
-  'drive.uploads.serve': {
+  'drive.fs.serve': {
     methods: ["GET","HEAD"],
     pattern: '/uploads/*',
     tokens: [[0,"uploads"],[2,"*"]],
-    types: placeholder as Registry['drive.uploads.serve']['types'],
+    types: placeholder as Registry['drive.fs.serve']['types'],
   },
   'home': {
     methods: ["GET","HEAD"],

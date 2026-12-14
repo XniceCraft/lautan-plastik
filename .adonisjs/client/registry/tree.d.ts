@@ -3,8 +3,8 @@ import type { routes } from './index.ts'
 
 export interface ApiDefinition {
   drive: {
-    uploads: {
-      serve: typeof routes['drive.uploads.serve']
+    fs: {
+      serve: typeof routes['drive.fs.serve']
     }
   }
   home: typeof routes['home']
