@@ -476,6 +476,58 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/accepted_plastics_controller').default['destroy']>>>
     }
   }
+  'admin.inquiries.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/inquiries'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['index']>>>
+    }
+  }
+  'admin.inquiries.store': {
+    methods: ["POST"]
+    pattern: '/inquiries'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/inquiry').upsertInquiryValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/inquiry').upsertInquiryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.inquiries.update': {
+    methods: ["PUT"]
+    pattern: '/inquiries/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/inquiry').upsertInquiryValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/inquiry').upsertInquiryValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'admin.inquiries.destroy': {
+    methods: ["DELETE"]
+    pattern: '/inquiries/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/inquiries_controller').default['destroy']>>>
+    }
+  }
   'admin.site-settings.index': {
     methods: ["GET","HEAD"]
     pattern: '/site-settings'

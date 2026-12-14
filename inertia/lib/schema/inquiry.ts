@@ -23,7 +23,6 @@ export function createInquirySchema(locale: 'id' | 'en') {
       whatsapp: z.string(),
       wantsSample: z.boolean(),
       message: z.string(),
-      website: z.string(),
     })
     .check(
       z.refine((data) => data.email.trim().length > 0 || data.whatsapp.trim().length > 0, {

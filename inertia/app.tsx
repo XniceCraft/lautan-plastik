@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { TuyauProvider } from '@adonisjs/inertia/react'
 import { createInertiaApp, type ResolvedComponent } from '@inertiajs/react'
+import { Toaster } from 'react-hot-toast'
 
 const appName = import.meta.env.VITE_APP_NAME
 
@@ -24,6 +25,7 @@ createInertiaApp({
       <TooltipProvider>
         <TuyauProvider client={client}>
           <App {...props} />
+          <Toaster position="top-right" />
         </TuyauProvider>
       </TooltipProvider>
     )

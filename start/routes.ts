@@ -100,6 +100,17 @@ router
 
     router
       .group(() => {
+        router.get('/', [controllers.admin.Inquiries, 'index']).as('admin.inquiries.index')
+        router.post('/', [controllers.admin.Inquiries, 'store']).as('admin.inquiries.store')
+        router.put('/:id', [controllers.admin.Inquiries, 'update']).as('admin.inquiries.update')
+        router
+          .delete('/:id', [controllers.admin.Inquiries, 'destroy'])
+          .as('admin.inquiries.destroy')
+      })
+      .prefix('/inquiries')
+
+    router
+      .group(() => {
         router.get('/', [controllers.admin.SiteSettings, 'index']).as('admin.site-settings.index')
         router.put('/', [controllers.admin.SiteSettings, 'update']).as('admin.site-settings.update')
       })

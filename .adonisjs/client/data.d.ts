@@ -7,6 +7,7 @@
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
 import type { InferSharedProps, InferFlashData } from '@adonisjs/inertia/types'
 import type AcceptedPlasticTransformer from '#transformers/accepted_plastic_transformer'
+import type InquiryTransformer from '#transformers/inquiry_transformer'
 import type LatestTransactionTransformer from '#transformers/latest_transaction_transformer'
 import type PlasticSeedTransformer from '#transformers/plastic_seed_transformer'
 import type ProductTransformer from '#transformers/product_transformer'
@@ -22,6 +23,10 @@ export namespace Data {
   export type AcceptedPlastic = InferData<AcceptedPlasticTransformer>
   export namespace AcceptedPlastic {
     export type Variants = InferVariants<AcceptedPlasticTransformer>
+  }
+  export type Inquiry = InferData<InquiryTransformer>
+  export namespace Inquiry {
+    export type Variants = InferVariants<InquiryTransformer>
   }
   export type LatestTransaction = InferData<LatestTransactionTransformer>
   export namespace LatestTransaction {

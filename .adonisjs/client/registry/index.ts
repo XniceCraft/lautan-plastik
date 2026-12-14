@@ -224,6 +224,30 @@ const routes = {
     tokens: [[0,"accepted-plastics"],[1,"id"]],
     types: placeholder as Registry['admin.accepted-plastics.destroy']['types'],
   },
+  'admin.inquiries.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/inquiries',
+    tokens: [[0,"inquiries"]],
+    types: placeholder as Registry['admin.inquiries.index']['types'],
+  },
+  'admin.inquiries.store': {
+    methods: ["POST"],
+    pattern: '/inquiries',
+    tokens: [[0,"inquiries"]],
+    types: placeholder as Registry['admin.inquiries.store']['types'],
+  },
+  'admin.inquiries.update': {
+    methods: ["PUT"],
+    pattern: '/inquiries/:id',
+    tokens: [[0,"inquiries"],[1,"id"]],
+    types: placeholder as Registry['admin.inquiries.update']['types'],
+  },
+  'admin.inquiries.destroy': {
+    methods: ["DELETE"],
+    pattern: '/inquiries/:id',
+    tokens: [[0,"inquiries"],[1,"id"]],
+    types: placeholder as Registry['admin.inquiries.destroy']['types'],
+  },
   'admin.site-settings.index': {
     methods: ["GET","HEAD"],
     pattern: '/site-settings',

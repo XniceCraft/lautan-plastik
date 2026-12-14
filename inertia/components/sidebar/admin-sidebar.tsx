@@ -22,6 +22,7 @@ import {
   PackageIcon,
   RecycleIcon as RecycleOutlineIcon,
   GearIcon,
+  EnvelopeSimpleIcon,
 } from '@phosphor-icons/react/ssr'
 
 import type { NavigationGroupProps } from './types'
@@ -52,6 +53,7 @@ const adminSidebarNavigations: NavigationGroupProps[] = [
         icon: RecycleOutlineIcon,
       },
       { label: 'Pengaturan Situs', href: 'admin.site-settings.index', icon: GearIcon },
+      { label: 'Permintaan', href: 'admin.inquiries.index', icon: EnvelopeSimpleIcon },
     ],
   },
 ]

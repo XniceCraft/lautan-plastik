@@ -19,6 +19,9 @@ declare module '@adonisjs/inertia/types' {
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
     'admin/dashboard/_components/transaction-chart': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/transaction-chart.tsx'))['default']>
     'admin/dashboard/dashboard': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/dashboard.tsx'))['default']>
+    'admin/inquiries/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/inquiries/index/_components/delete-modal.tsx'))['default']>
+    'admin/inquiries/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/inquiries/index/_components/upsert-modal.tsx'))['default']>
+    'admin/inquiries/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/inquiries/index/index.tsx'))['default']>
     'admin/plastic-seed/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/delete-modal.tsx'))['default']>
     'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
     'admin/plastic-seed/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/index.tsx'))['default']>

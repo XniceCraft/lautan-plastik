@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { useRouter } from '@adonisjs/inertia/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import toast from 'react-hot-toast'
 
 import { localize, PUBLIC_COPY, type PublicLocale, type PublicProduct } from '@/lib/public-copy'
 import { createInquirySchema, type InquiryFormValues } from '@/lib/schema/inquiry'
@@ -30,7 +31,6 @@ export function useQuoteForm({
       whatsapp: '',
       wantsSample: false,
       message: '',
-      website: '',
     },
   })
 
@@ -61,6 +61,7 @@ export function useQuoteForm({
         preserveScroll: true,
         onSuccess: () => {
           setSubmitted(true)
+          toast.success('Data berhasil disimpan')
           form.reset()
         },
         onError: (errors) => {

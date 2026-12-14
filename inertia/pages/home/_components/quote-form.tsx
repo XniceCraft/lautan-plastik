@@ -1,7 +1,6 @@
 import { useId } from 'react'
 
 import { QuoteField } from './quote-field'
-import type { useQuoteForm } from './use-quote-form'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -26,6 +25,8 @@ import {
   type PublicSettings,
 } from '@/lib/public-copy'
 
+import type { useQuoteForm } from './use-quote-form'
+
 export function QuoteForm({
   locale,
   settings,
@@ -40,7 +41,7 @@ export function QuoteForm({
   const t = PUBLIC_COPY[locale].form
   const { flash } = usePage()
   const sampleId = useId()
-  const { control, handleSubmit, register } = quote.form
+  const { control, handleSubmit } = quote.form
   const { isSubmitting, errors } = useFormState({ control })
 
   const options = [
@@ -85,14 +86,6 @@ export function QuoteForm({
           ) : (
             <form onSubmit={handleSubmit(quote.submit)} noValidate>
               <FieldGroup className="gap-5">
-                <input
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="hidden"
-                  {...register('website')}
-                />
-
                 <div className="grid gap-5 sm:grid-cols-2">
                   <QuoteField
                     control={control}

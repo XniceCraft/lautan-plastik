@@ -87,7 +87,7 @@ export const PUBLIC_COPY = {
         { title: 'Terima', detail: 'Penerimaan bahan plastik bekas dari jaringan pemasok.' },
         { title: 'Sortir', detail: 'Pemilahan berdasarkan jenis polimer dan warna.' },
         { title: 'Cuci', detail: 'Pencucian untuk menghilangkan kotoran dan residu.' },
-        { title: 'Lebur', detail: 'Ekstrusi dan peleburan pada suhu terkontrol.' },
+        { title: 'Giling', detail: 'Penggilingan dengan terkontrol.' },
         { title: 'Jadi Biji', detail: 'Pemotongan menjadi pellet seragam siap pakai.' },
         { title: 'Karung', detail: 'Penimbangan dan pengemasan standar 25 kg per karung.' },
       ],

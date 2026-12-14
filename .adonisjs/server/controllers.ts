@@ -7,6 +7,7 @@ export const controllers = {
   admin: {
     AcceptedPlastics: () => import('#controllers/admin/accepted_plastics_controller'),
     Dashboard: () => import('#controllers/admin/dashboard_controller'),
+    Inquiries: () => import('#controllers/admin/inquiries_controller'),
     PlasticSeeds: () => import('#controllers/admin/plastic_seeds_controller'),
     Products: () => import('#controllers/admin/products_controller'),
     Purchases: () => import('#controllers/admin/purchases_controller'),

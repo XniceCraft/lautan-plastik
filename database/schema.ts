@@ -34,6 +34,35 @@ export class AcceptedPlasticSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class InquirySchema extends BaseModel {
+  static $columns = ['company', 'country', 'createdAt', 'email', 'id', 'message', 'name', 'productLabel', 'quantity', 'updatedAt', 'wantsSample', 'whatsapp'] as const
+  $columns = InquirySchema.$columns
+  @column()
+  declare company: string | null
+  @column()
+  declare country: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare email: string | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare message: string | null
+  @column()
+  declare name: string
+  @column()
+  declare productLabel: string
+  @column()
+  declare quantity: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare wantsSample: boolean
+  @column()
+  declare whatsapp: string | null
+}
+
 export class PlasticSeedSchema extends BaseModel {
   static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
   $columns = PlasticSeedSchema.$columns

@@ -1,4 +1,5 @@
 import AcceptedPlastic from '#models/accepted_plastic'
+import Inquiry from '#models/inquiry'
 import Product from '#models/product'
 import SiteSetting from '#models/site_setting'
 import AcceptedPlasticTransformer from '#transformers/accepted_plastic_transformer'
@@ -45,32 +46,15 @@ export default class PublicController {
     })
   }
 
-  async submitInquiry({ params, request, response, session }: HttpContext) {
-    const locale: Locale = params.locale === 'en' ? 'en' : 'id'
+  async submitInquiry({ request, response }: HttpContext) {
     const payload = await request.validateUsing(createInquiryValidator)
 
-    if (payload.website && payload.website.length > 0) {
-      session.flash(
-        'success',
-        locale === 'en' ? 'We have received your request.' : 'Permintaan Anda sudah kami terima.'
-      )
-      return response.redirect().back()
-    }
+    const inquiry = payload
+    await Inquiry.create({
+      ...inquiry,
+      wantsSample: inquiry.wantsSample ?? false,
+    })
 
-    if (!payload.email && !payload.whatsapp) {
-      session.flash(
-        'error',
-        locale === 'en'
-          ? 'Provide an email or WhatsApp number.'
-          : 'Isi minimal satu dari email atau nomor WhatsApp.'
-      )
-      return response.redirect().back()
-    }
-
-    session.flash(
-      'success',
-      locale === 'en' ? 'We have received your request.' : 'Permintaan Anda sudah kami terima.'
-    )
     return response.redirect().back()
   }
 }

@@ -65,6 +65,12 @@ export interface ApiDefinition {
       update: typeof routes['admin.accepted-plastics.update']
       destroy: typeof routes['admin.accepted-plastics.destroy']
     }
+    inquiries: {
+      index: typeof routes['admin.inquiries.index']
+      store: typeof routes['admin.inquiries.store']
+      update: typeof routes['admin.inquiries.update']
+      destroy: typeof routes['admin.inquiries.destroy']
+    }
     siteSettings: {
       index: typeof routes['admin.site-settings.index']
       update: typeof routes['admin.site-settings.update']
