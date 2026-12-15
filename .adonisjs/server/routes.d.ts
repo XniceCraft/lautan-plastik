@@ -33,11 +33,15 @@ export type ScannedRoutes = {
     'admin.plastic-seed.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.products.index': { paramsTuple?: []; params?: {} }
+    'admin.products.create': { paramsTuple?: []; params?: {} }
     'admin.products.store': { paramsTuple?: []; params?: {} }
+    'admin.products.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.products.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.products.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.accepted-plastics.index': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.create': { paramsTuple?: []; params?: {} }
     'admin.accepted-plastics.store': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.accepted-plastics.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.accepted-plastics.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.inquiries.index': { paramsTuple?: []; params?: {} }
@@ -67,7 +71,11 @@ export type ScannedRoutes = {
     'admin.sales.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
     'admin.products.index': { paramsTuple?: []; params?: {} }
+    'admin.products.create': { paramsTuple?: []; params?: {} }
+    'admin.products.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.accepted-plastics.index': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.create': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.inquiries.index': { paramsTuple?: []; params?: {} }
     'admin.site-settings.index': { paramsTuple?: []; params?: {} }
   }
@@ -90,7 +98,11 @@ export type ScannedRoutes = {
     'admin.sales.print': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.plastic-seed.index': { paramsTuple?: []; params?: {} }
     'admin.products.index': { paramsTuple?: []; params?: {} }
+    'admin.products.create': { paramsTuple?: []; params?: {} }
+    'admin.products.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.accepted-plastics.index': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.create': { paramsTuple?: []; params?: {} }
+    'admin.accepted-plastics.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.inquiries.index': { paramsTuple?: []; params?: {} }
     'admin.site-settings.index': { paramsTuple?: []; params?: {} }
   }

@@ -34,6 +34,10 @@ export default class AcceptedPlasticsController {
     })
   }
 
+  async create({ inertia }: HttpContext) {
+    return inertia.render('admin/accepted-plastics/create/create', {})
+  }
+
   async store({ request, response }: HttpContext) {
     const { image, ...payload } = await request.validateUsing(upsertAcceptedPlasticValidator)
 
@@ -51,6 +55,14 @@ export default class AcceptedPlasticsController {
     })
 
     return response.redirect().toRoute('admin.accepted-plastics.index')
+  }
+
+  async edit({ inertia, params }: HttpContext) {
+    const plastic = await AcceptedPlastic.findOrFail(params.id)
+
+    return inertia.render('admin/accepted-plastics/edit/edit', {
+      acceptedPlastic: AcceptedPlasticTransformer.transform(plastic),
+    })
   }
 
   async update({ params, request, response }: HttpContext) {

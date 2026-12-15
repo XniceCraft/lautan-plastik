@@ -9,23 +9,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Link } from '@adonisjs/inertia/react'
 import { DotsThreeVerticalIcon, PencilIcon, TrashIcon } from '@phosphor-icons/react/ssr'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { DeleteProductModalRef } from '@/pages/admin/products/index/_components/delete-modal'
-import { UpsertProductModalRef } from '@/pages/admin/products/index/_components/upsert-modal'
-
-import type { DataTableFeatures } from './data-table'
+import type { DataTableFeatures } from '@/lib/table/data-table'
+import type { DeleteProductModalRef } from '@/pages/admin/products/index/_components/delete-modal'
 import type { Data } from '@generated/data'
 import type { RefObject } from 'react'
 
 const columnHelper = createColumnHelper<DataTableFeatures, Data.Product>()
 
 export function useProductColumns({
-  upsertModalRef,
   deleteModalRef,
 }: {
-  upsertModalRef: RefObject<UpsertProductModalRef | null>
   deleteModalRef: RefObject<DeleteProductModalRef | null>
 }) {
   return useMemo(
@@ -108,8 +105,8 @@ export function useProductColumns({
                 <DropdownMenuContent align="end">
                   <DropdownMenuGroup>
                     <DropdownMenuItem
-                      onClick={() =>
-                        upsertModalRef.current?.open({ mode: 'edit', product: row.original })
+                      render={
+                        <Link route="admin.products.edit" routeParams={{ id: row.original.id }} />
                       }
                     >
                       <PencilIcon />
@@ -129,6 +126,6 @@ export function useProductColumns({
           ),
         }),
       ]),
-    [upsertModalRef, deleteModalRef]
+    [deleteModalRef]
   )
 }

@@ -12,8 +12,10 @@ type ExtractProps<T> =
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
+    'admin/accepted-plastics/_components/upsert-form': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/_components/upsert-form.tsx'))['default']>
+    'admin/accepted-plastics/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/create/create.tsx'))['default']>
+    'admin/accepted-plastics/edit/edit': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/edit/edit.tsx'))['default']>
     'admin/accepted-plastics/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/_components/delete-modal.tsx'))['default']>
-    'admin/accepted-plastics/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/_components/upsert-modal.tsx'))['default']>
     'admin/accepted-plastics/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/accepted-plastics/index/index.tsx'))['default']>
     'admin/dashboard/_components/latest-transaction-table': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/latest-transaction-table.tsx'))['default']>
     'admin/dashboard/_components/range-filter': ExtractProps<(typeof import('../../inertia/pages/admin/dashboard/_components/range-filter.tsx'))['default']>
@@ -25,8 +27,10 @@ declare module '@adonisjs/inertia/types' {
     'admin/plastic-seed/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/delete-modal.tsx'))['default']>
     'admin/plastic-seed/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/_components/upsert-modal.tsx'))['default']>
     'admin/plastic-seed/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/plastic-seed/index/index.tsx'))['default']>
+    'admin/products/_components/upsert-form': ExtractProps<(typeof import('../../inertia/pages/admin/products/_components/upsert-form.tsx'))['default']>
+    'admin/products/create/create': ExtractProps<(typeof import('../../inertia/pages/admin/products/create/create.tsx'))['default']>
+    'admin/products/edit/edit': ExtractProps<(typeof import('../../inertia/pages/admin/products/edit/edit.tsx'))['default']>
     'admin/products/index/_components/delete-modal': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/_components/delete-modal.tsx'))['default']>
-    'admin/products/index/_components/upsert-modal': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/_components/upsert-modal.tsx'))['default']>
     'admin/products/index/index': ExtractProps<(typeof import('../../inertia/pages/admin/products/index/index.tsx'))['default']>
     'admin/purchase/_components/plastic-item': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/_components/plastic-item.tsx'))['default']>
     'admin/purchase/_components/upsert-form': ExtractProps<(typeof import('../../inertia/pages/admin/purchase/_components/upsert-form.tsx'))['default']>

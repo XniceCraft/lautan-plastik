@@ -182,11 +182,23 @@ const routes = {
     tokens: [[0,"products"]],
     types: placeholder as Registry['admin.products.index']['types'],
   },
+  'admin.products.create': {
+    methods: ["GET","HEAD"],
+    pattern: '/products/create',
+    tokens: [[0,"products"],[0,"create"]],
+    types: placeholder as Registry['admin.products.create']['types'],
+  },
   'admin.products.store': {
     methods: ["POST"],
     pattern: '/products',
     tokens: [[0,"products"]],
     types: placeholder as Registry['admin.products.store']['types'],
+  },
+  'admin.products.edit': {
+    methods: ["GET","HEAD"],
+    pattern: '/products/:id',
+    tokens: [[0,"products"],[1,"id"]],
+    types: placeholder as Registry['admin.products.edit']['types'],
   },
   'admin.products.update': {
     methods: ["PUT"],
@@ -206,11 +218,23 @@ const routes = {
     tokens: [[0,"accepted-plastics"]],
     types: placeholder as Registry['admin.accepted-plastics.index']['types'],
   },
+  'admin.accepted-plastics.create': {
+    methods: ["GET","HEAD"],
+    pattern: '/accepted-plastics/create',
+    tokens: [[0,"accepted-plastics"],[0,"create"]],
+    types: placeholder as Registry['admin.accepted-plastics.create']['types'],
+  },
   'admin.accepted-plastics.store': {
     methods: ["POST"],
     pattern: '/accepted-plastics',
     tokens: [[0,"accepted-plastics"]],
     types: placeholder as Registry['admin.accepted-plastics.store']['types'],
+  },
+  'admin.accepted-plastics.edit': {
+    methods: ["GET","HEAD"],
+    pattern: '/accepted-plastics/:id',
+    tokens: [[0,"accepted-plastics"],[1,"id"]],
+    types: placeholder as Registry['admin.accepted-plastics.edit']['types'],
   },
   'admin.accepted-plastics.update': {
     methods: ["PUT"],

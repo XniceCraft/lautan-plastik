@@ -75,7 +75,9 @@ router
     router
       .group(() => {
         router.get('/', [controllers.admin.Products, 'index']).as('admin.products.index')
+        router.get('/create', [controllers.admin.Products, 'create']).as('admin.products.create')
         router.post('/', [controllers.admin.Products, 'store']).as('admin.products.store')
+        router.get('/:id', [controllers.admin.Products, 'edit']).as('admin.products.edit')
         router.put('/:id', [controllers.admin.Products, 'update']).as('admin.products.update')
         router.delete('/:id', [controllers.admin.Products, 'destroy']).as('admin.products.destroy')
       })
@@ -87,8 +89,14 @@ router
           .get('/', [controllers.admin.AcceptedPlastics, 'index'])
           .as('admin.accepted-plastics.index')
         router
+          .get('/create', [controllers.admin.AcceptedPlastics, 'create'])
+          .as('admin.accepted-plastics.create')
+        router
           .post('/', [controllers.admin.AcceptedPlastics, 'store'])
           .as('admin.accepted-plastics.store')
+        router
+          .get('/:id', [controllers.admin.AcceptedPlastics, 'edit'])
+          .as('admin.accepted-plastics.edit')
         router
           .put('/:id', [controllers.admin.AcceptedPlastics, 'update'])
           .as('admin.accepted-plastics.update')

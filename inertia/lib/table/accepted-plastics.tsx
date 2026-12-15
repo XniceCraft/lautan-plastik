@@ -9,23 +9,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Link } from '@adonisjs/inertia/react'
 import { DotsThreeVerticalIcon, PencilIcon, TrashIcon } from '@phosphor-icons/react/ssr'
 import { createColumnHelper } from '@tanstack/react-table'
 
-import { DeleteAcceptedPlasticModalRef } from '@/pages/admin/accepted-plastics/index/_components/delete-modal'
-import { UpsertAcceptedPlasticModalRef } from '@/pages/admin/accepted-plastics/index/_components/upsert-modal'
-
 import type { DataTableFeatures } from './data-table'
+import type { DeleteAcceptedPlasticModalRef } from '@/pages/admin/accepted-plastics/index/_components/delete-modal'
 import type { Data } from '@generated/data'
 import type { RefObject } from 'react'
 
 const columnHelper = createColumnHelper<DataTableFeatures, Data.AcceptedPlastic>()
 
 export function useAcceptedPlasticColumns({
-  upsertModalRef,
   deleteModalRef,
 }: {
-  upsertModalRef: RefObject<UpsertAcceptedPlasticModalRef | null>
   deleteModalRef: RefObject<DeleteAcceptedPlasticModalRef | null>
 }) {
   return useMemo(
@@ -108,11 +105,11 @@ export function useAcceptedPlasticColumns({
                 <DropdownMenuContent align="end">
                   <DropdownMenuGroup>
                     <DropdownMenuItem
-                      onClick={() =>
-                        upsertModalRef.current?.open({
-                          mode: 'edit',
-                          acceptedPlastic: row.original,
-                        })
+                      render={
+                        <Link
+                          route="admin.accepted-plastics.edit"
+                          routeParams={{ id: row.original.id }}
+                        />
                       }
                     >
                       <PencilIcon />
@@ -134,6 +131,6 @@ export function useAcceptedPlasticColumns({
           ),
         }),
       ]),
-    [upsertModalRef, deleteModalRef]
+    [deleteModalRef]
   )
 }

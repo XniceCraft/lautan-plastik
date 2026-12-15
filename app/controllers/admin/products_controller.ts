@@ -31,6 +31,10 @@ export default class ProductsController {
     })
   }
 
+  async create({ inertia }: HttpContext) {
+    return inertia.render('admin/products/create/create', {})
+  }
+
   async store({ request, response, session }: HttpContext) {
     const { image, ...payload } = await request.validateUsing(upsertProductValidator)
 
@@ -55,6 +59,14 @@ export default class ProductsController {
     })
 
     return response.redirect().toRoute('admin.products.index')
+  }
+
+  async edit({ inertia, params }: HttpContext) {
+    const product = await Product.findOrFail(params.id)
+
+    return inertia.render('admin/products/edit/edit', {
+      product: ProductTransformer.transform(product),
+    })
   }
 
   async update({ params, request, response, session }: HttpContext) {

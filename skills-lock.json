@@ -1,0 +1,129 @@
+{
+  "skills": {
+    "adonisjs": {
+      "commit": "67da0bd147460a5063f592d6c033bbe006cb5f06",
+      "computedHash": "b26d475c38203abb13a86e242500906877e348c319795099fe3a465fbb67efe3",
+      "skillPath": "skills/adonisjs/SKILL.md",
+      "source": "lncitador/adonisjs-maestro",
+      "sourceType": "github"
+    },
+    "caveman": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "computedHash": "c496282cad6476d43e3438e85a8cf5f3c0b69b50e69ba0ca4a542155e95db7cb",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "html": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "929ce5c968448f8bacdc32a7e523abcd9dd07f51d7faff8317d4f098031ef4eb",
+      "skillPath": "html/SKILL.md",
+      "source": "mindrally/skills",
+      "sourceType": "github"
+    },
+    "japa": {
+      "commit": "67da0bd147460a5063f592d6c033bbe006cb5f06",
+      "computedHash": "ff6916e855d414c4cec12b3cf12d9c8fac280e11a7412fd583a7990fde08f48c",
+      "skillPath": "skills/japa/SKILL.md",
+      "source": "lncitador/adonisjs-maestro",
+      "sourceType": "github"
+    },
+    "lucid": {
+      "commit": "67da0bd147460a5063f592d6c033bbe006cb5f06",
+      "computedHash": "965071713ffa6bd541382740d3ae41af9c65353980d7c3f99cb1a1e2ce5af9d0",
+      "skillPath": "skills/lucid/SKILL.md",
+      "source": "lncitador/adonisjs-maestro",
+      "sourceType": "github"
+    },
+    "maestro": {
+      "commit": "67da0bd147460a5063f592d6c033bbe006cb5f06",
+      "computedHash": "5dc280f25e6e7c60da8efa1e05e4f04918b688ad3c020bb3f2e2c046f782533a",
+      "skillPath": "skills/maestro/SKILL.md",
+      "source": "lncitador/adonisjs-maestro",
+      "sourceType": "github"
+    },
+    "migrate-radix-to-base": {
+      "computedHash": "",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "source": "shadcn/ui",
+      "sourceType": "github"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn/ui",
+      "sourceType": "github"
+    },
+    "tailwind-4-docs": {
+      "commit": "634ec184c36e495fae1d8cf7975df7e6969e3a89",
+      "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee",
+      "skillPath": "skills/tailwind-4-docs/SKILL.md",
+      "source": "lombiq/tailwind-agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-design-system": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "typescript-advanced-types": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "4ec5abb7c8d48abd6dfea0c4acd9816b5e114ac4c8da9be0fdac68bed92e9abf",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "8b1c52645dde6310ec1e2635b26ee59cd54a28c1",
+      "computedHash": "a05b1e73d66195a9cc5fb3136c4a6d038e57c8033c69bd5319473b8b03f4d68c",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "zod": {
+      "commit": "619b0fbd142f83eeee0c0a54efbd4352672aa51f",
+      "computedHash": "793927aa212b35df7438c59445a76f3bc3c6e3d82a4a627f33b411bc30ec1e74",
+      "skillPath": "SKILL.md",
+      "source": "anivar/zod-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

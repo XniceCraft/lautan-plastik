@@ -55,13 +55,17 @@ export interface ApiDefinition {
     }
     products: {
       index: typeof routes['admin.products.index']
+      create: typeof routes['admin.products.create']
       store: typeof routes['admin.products.store']
+      edit: typeof routes['admin.products.edit']
       update: typeof routes['admin.products.update']
       destroy: typeof routes['admin.products.destroy']
     }
     acceptedPlastics: {
       index: typeof routes['admin.accepted-plastics.index']
+      create: typeof routes['admin.accepted-plastics.create']
       store: typeof routes['admin.accepted-plastics.store']
+      edit: typeof routes['admin.accepted-plastics.edit']
       update: typeof routes['admin.accepted-plastics.update']
       destroy: typeof routes['admin.accepted-plastics.destroy']
     }
