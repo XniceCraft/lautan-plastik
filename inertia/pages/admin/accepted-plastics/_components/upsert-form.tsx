@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 
+import { ImageUploadField } from '@/components/admin/image-upload-field'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -75,33 +76,19 @@ export function UpsertForm({ acceptedPlastic }: { acceptedPlastic?: Data.Accepte
         />
         <TextField control={control} name="conditionId" label="Kondisi (Indonesia)" id={formId} />
         <TextField control={control} name="conditionEn" label="Kondisi (Inggris)" id={formId} />
-        {acceptedPlastic?.imagePath ? (
-          <div className="md:col-span-2">
-            <p className="text-muted-foreground mb-2 text-xs">Foto saat ini</p>
-            <img
-              src={`/uploads/${acceptedPlastic.imagePath}`}
-              alt={acceptedPlastic.nameId}
-              className="h-28 w-44 rounded-lg border object-cover"
-            />
-          </div>
-        ) : null}
         <Controller
           control={control}
           name="image"
-          render={({ field: { onChange, name, ref: inputRef }, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-              <FieldLabel htmlFor={`${formId}-image`}>Foto (JPG, PNG, WebP, maks. 2 MB)</FieldLabel>
-              <Input
-                id={`${formId}-image`}
-                name={name}
-                ref={inputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => onChange(event.target.files?.[0])}
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+          render={({ field, fieldState }) => (
+            <ImageUploadField
+              label="Foto plastik"
+              value={field.value}
+              existingImagePath={acceptedPlastic?.imagePath}
+              alt={acceptedPlastic?.nameId ?? 'Foto plastik'}
+              error={fieldState.error}
+              onChange={field.onChange}
+              onReject={(message) => setError('image', { message })}
+            />
           )}
         />
         <Controller

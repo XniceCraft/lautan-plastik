@@ -38,8 +38,6 @@ export default function PurchaseEdit({
     },
   })
 
-  console.log(purchase)
-
   const onSubmit = useCallback(
     async function onSubmit(data: UpsertPurchaseSchema) {
       const newData = {

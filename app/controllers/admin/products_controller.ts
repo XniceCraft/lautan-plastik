@@ -47,7 +47,7 @@ export default class ProductsController {
     let imagePath: string | null = null
     if (image) {
       imagePath = `products/${randomUUID()}.${image.extname}`
-      await drive.use().put(imagePath, image.tmpPath!)
+      await drive.use().moveFromFs(image.tmpPath!, imagePath)
     }
 
     await Product.create({
@@ -86,7 +86,7 @@ export default class ProductsController {
     let imagePath = previousImagePath
     if (image) {
       imagePath = `products/${randomUUID()}.${image.extname}`
-      await drive.use().put(imagePath, image.tmpPath!)
+      await drive.use().moveFromFs(image.tmpPath!, imagePath)
     }
 
     product.merge({

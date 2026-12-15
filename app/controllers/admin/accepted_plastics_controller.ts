@@ -44,7 +44,7 @@ export default class AcceptedPlasticsController {
     let imagePath: string | null = null
     if (image) {
       imagePath = `accepted-plastics/${randomUUID()}.${image.extname}`
-      await drive.use().put(imagePath, image.tmpPath!)
+      await drive.use().moveFromFs(image.tmpPath!, imagePath)
     }
 
     await AcceptedPlastic.create({
@@ -73,7 +73,7 @@ export default class AcceptedPlasticsController {
     let imagePath = previousImagePath
     if (image) {
       imagePath = `accepted-plastics/${randomUUID()}.${image.extname}`
-      await drive.use().put(imagePath, image.tmpPath!)
+      await drive.use().moveFromFs(image.tmpPath!, imagePath)
     }
 
     plastic.merge({

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 
+import { ImageUploadField } from '@/components/admin/image-upload-field'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -37,7 +38,7 @@ export function UpsertForm({ product }: { product?: Data.Product }) {
       bagWeightKg: product?.bagWeightKg ?? 25,
       specs: product?.specs ?? [],
       sortOrder: product?.sortOrder ?? 0,
-      isPublished: product?.isPublished ?? true,
+      isPublished: Boolean(product?.isPublished),
     },
   })
   const { fields, append, remove } = useFieldArray({ control, name: 'specs' })
@@ -126,35 +127,19 @@ export function UpsertForm({ product }: { product?: Data.Product }) {
           title="Media & Publikasi"
           description="Foto produk dan pengaturan tampil di landing page."
         />
-        {product?.imagePath ? (
-          <div className="md:col-span-2">
-            <p className="text-muted-foreground mb-2 text-xs">Foto saat ini</p>
-            <img
-              src={`/uploads/${product.imagePath}`}
-              alt={product.nameId}
-              className="h-28 w-44 rounded-lg border object-cover"
-            />
-          </div>
-        ) : null}
         <Controller
           control={control}
           name="image"
-          render={({ field: { onChange, name, ref: inputRef }, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={`${formId}-image`}>
-                Foto produk (JPG, PNG, WebP, maks. 2 MB)
-              </FieldLabel>
-              <Input
-                id={`${formId}-image`}
-                name={name}
-                ref={inputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => onChange(event.target.files?.[0])}
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+          render={({ field, fieldState }) => (
+            <ImageUploadField
+              label="Foto produk"
+              value={field.value}
+              existingImagePath={product?.imagePath}
+              alt={product?.nameId ?? 'Foto produk'}
+              error={fieldState.error}
+              onChange={field.onChange}
+              onReject={(message) => setError('image', { message })}
+            />
           )}
         />
         <div className="space-y-2 md:col-span-2">
